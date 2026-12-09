@@ -1,222 +1,329 @@
 (function () {
-  var d = document;
+  'use strict';
+  var d = document, root = d.documentElement;
   var $ = function (s, r) { return (r || d).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  var cursor = $('.cursor');
-  d.addEventListener('pointermove', function (e) {
-    d.documentElement.style.setProperty('--x', e.clientX + 'px');
-    d.documentElement.style.setProperty('--y', e.clientY + 'px');
-    cursor.style.left = e.clientX + 'px';
-    cursor.style.top = e.clientY + 'px';
-  });
-  $$('a,button,.chip,.layer,.toggle').forEach(function (el) {
-    el.addEventListener('pointerenter', function () { cursor.classList.add('big'); });
-    el.addEventListener('pointerleave', function () { cursor.classList.remove('big'); });
-  });
-
-  $$('.sec h2,.sec .sub,.sim,.rows,.total,.layers,.detail,.timeline article,.mail,.links').forEach(function (el) { el.classList.add('rv'); });
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('in');
-      io.unobserve(e.target);
+  $('#theme').addEventListener('click', function (e) {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    var apply = function () { root.dataset.theme = next; localStorage.setItem('theme', next); };
+    if (!d.startViewTransition || reduce) { apply(); return; }
+    var x = e.clientX, y = e.clientY;
+    var r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    d.startViewTransition(apply).ready.then(function () {
+      root.animate({ clipPath: ['circle(0 at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'] },
+        { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)', pseudoElement: '::view-transition-new(root)' });
     });
-  }, { threshold: 0.15 });
-  $$('.rv').forEach(function (el) { io.observe(el); });
+  });
 
-  function count(el) {
-    var to = +el.dataset.count, suf = el.dataset.suffix || '', t0 = null;
-    function f(t) {
-      t0 = t0 || t;
-      var p = Math.min((t - t0) / 1400, 1);
-      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + suf;
-      if (p < 1) requestAnimationFrame(f);
-    }
-    requestAnimationFrame(f);
+  var nav = $('#nav');
+  $('#burger').addEventListener('click', function () { nav.classList.toggle('open'); });
+  $$('#links a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); }); });
+
+  $$('.split').forEach(function (el) {
+    var i = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = d.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(d.createTextNode(' ')); return; }
+            var w = d.createElement('span'); w.className = 'w';
+            var s = d.createElement('span'); s.textContent = part; s.style.setProperty('--i', i++);
+            w.appendChild(s); frag.appendChild(w);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') {
+          walk(n);
+        }
+      });
+    })(el);
+  });
+
+  var pending = $$('.rv,.split');
+  function reveal() {
+    var lim = innerHeight * 0.92;
+    pending = pending.filter(function (el) {
+      if (el.getBoundingClientRect().top < lim) { el.classList.add('in'); return false; }
+      return true;
+    });
   }
+  addEventListener('scroll', reveal, { passive: true });
+  addEventListener('resize', reveal);
+  addEventListener('load', reveal);
+  reveal();
+  $$('.cards .card').forEach(function (c, k) { c.style.transitionDelay = (k % 3) * 90 + 'ms'; });
+
   var cio = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
-      if (e.isIntersecting) { count(e.target); cio.unobserve(e.target); }
+      if (!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      var el = e.target, to = +el.dataset.count, t0 = null;
+      if (reduce) { el.textContent = to; return; }
+      (function f(t) {
+        t0 = t0 || t;
+        var p = Math.min((t - t0) / 1600, 1);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - p, 4)));
+        if (p < 1) requestAnimationFrame(f);
+      })(performance.now());
     });
   }, { threshold: 0.6 });
   $$('[data-count]').forEach(function (el) { cio.observe(el); });
 
-  var card = $('#idcard');
-  var frame = $('.id-frame', card);
-  var status = $('.id-status b', card);
-  var verdict = $('.verdict', card);
-  function verify() {
-    status.textContent = 'MATCH 99.8%';
-    verdict.textContent = 'VERIFIED ✓';
-    card.classList.add('ok');
+  if (fine && !reduce) {
+    var cur = $('.cur'), cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
+    d.addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; });
+    (function loop() {
+      cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
+      cur.style.transform = 'translate(' + cx + 'px,' + cy + 'px)';
+      requestAnimationFrame(loop);
+    })();
+    d.addEventListener('pointerover', function (e) {
+      cur.classList.toggle('big', !!e.target.closest('a,button,label,input'));
+    });
+    $$('.mag').forEach(function (b) {
+      b.addEventListener('pointermove', function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.transform = 'translate(' + (e.clientX - r.left - r.width / 2) * 0.25 + 'px,' + (e.clientY - r.top - r.height / 2) * 0.35 + 'px)';
+      });
+      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+    });
   }
-  frame.addEventListener('pointerenter', verify);
-  frame.addEventListener('click', verify);
-  setTimeout(verify, 3200);
-  d.addEventListener('pointermove', function (e) {
-    var r = card.getBoundingClientRect();
-    var x = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
-    var y = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
-    card.style.transform = 'perspective(900px) rotateY(' + x * 10 + 'deg) rotateX(' + -y * 10 + 'deg)';
+
+  var card = $('#idcard');
+  function verify() { card.classList.add('ok'); $('#idstatus').textContent = 'Verified · match 99.8%'; }
+  card.addEventListener('pointerenter', verify);
+  setTimeout(verify, reduce ? 0 : 2600);
+  if (fine && !reduce) {
+    d.addEventListener('pointermove', function (e) {
+      if (scrollY > innerHeight) return;
+      var x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+      card.style.transform = 'perspective(1000px) rotateY(' + x * 8 + 'deg) rotateX(' + -y * 8 + 'deg)';
+    });
+  }
+
+  var clock = $('#clock');
+  function tick() {
+    clock.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Dhaka' }).format(new Date()) + ' in Dhaka';
+  }
+  tick(); setInterval(tick, 30000);
+
+  var pbar = $('#pbar'), ring = $('#hudring'), hud = $('.hud'), label = $('#hudlabel');
+  var stages = $$('[data-stage]'), links = $$('#links a'), lastY = 0, ticking = false;
+  function onScroll() {
+    var y = scrollY, max = d.body.scrollHeight - innerHeight, p = max > 0 ? y / max : 0;
+    pbar.style.transform = 'scaleX(' + p + ')';
+    ring.style.strokeDashoffset = 106.8 * (1 - p);
+    hud.classList.toggle('show', y > innerHeight * 0.6);
+    nav.classList.toggle('hide', y > lastY && y > 300 && !nav.classList.contains('open'));
+    lastY = y;
+    var mid = innerHeight * 0.45, cur = stages[0];
+    stages.forEach(function (s) { if (s.getBoundingClientRect().top < mid) cur = s; });
+    label.textContent = cur.dataset.stage;
+    var id = cur.id === 'process' ? 'think' : cur.id;
+    links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + id); });
+    ticking = false;
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  var ideas = {
+    wallet: {
+      name: 'Digital wallet',
+      mods: ['Sign-up with OTP and KYC', 'Add, send and request money', 'Multi-currency balances', 'Live statements and receipts', 'Admin: users, limits, fees', 'Payment gateway integration'],
+      earn: ['Fee per transfer', 'Exchange-rate margin', 'Premium limits for power users'],
+      risk: ['Double charges: one-time payment keys', 'Fraud: identity check before money moves', 'Disputes: every move in a ledger'],
+      proof: 'I built <b>MyCoin</b>, a wallet business platform sold on CodeCanyon.'
+    },
+    invest: {
+      name: 'Investment platform',
+      mods: ['Investor sign-up with KYC', 'Live pricing (gold, shares)', 'Wallet with deposits and withdrawals', 'E-signed investment terms', 'Company and super-admin panels', 'Android and iOS apps'],
+      earn: ['Platform fee per investment', 'Buy and sell spread', 'Company listing fee'],
+      risk: ['Wrong balances: double-entry ledger', 'Compliance: KYC and audit trail', 'Price swings: quotes locked at checkout'],
+      proof: 'I built <b>MoneyMate</b> and <b>GoldInvest</b>, both sold on CodeCanyon.'
+    },
+    booking: {
+      name: 'Booking & rental',
+      mods: ['Listings with availability calendar', 'Booking with deposit payment', 'Apps for customers and owners', 'Reviews and ratings', 'Admin: listings, payouts, reports', 'Notifications by email, SMS, push'],
+      earn: ['Commission per booking', 'Featured listing fee', 'Owner subscription plans'],
+      risk: ['Double booking: slot locking', 'No-shows: deposits and rules', 'Payout errors: ledger per owner'],
+      proof: 'I built <b>Rentify</b>, my best seller with 69 sales.'
+    },
+    stream: {
+      name: 'Streaming & media',
+      mods: ['Live audio or video player', 'Show schedule maker', 'Live chat with hosts', 'Mini player and gallery', 'Ad slots manager', 'Admin roles for the team'],
+      earn: ['Ad slots and sponsors', 'Premium, ad-free plan', 'Paid shows or events'],
+      risk: ['Traffic spikes: caching and CDN', 'Spam in chat: roles and moderation', 'Ad tracking: clean reports'],
+      proof: 'I built <b>AdRadio</b>, 66 sales on CodeCanyon.'
+    },
+    market: {
+      name: 'Marketplace',
+      mods: ['Seller sign-up with KYC', 'Products, stock and orders', 'Checkout with several gateways', 'Seller wallet and payouts', 'Coupons and offers', 'Admin: sellers, orders, refunds'],
+      earn: ['Commission per order', 'Seller subscription plans', 'Paid promotions'],
+      risk: ['Wrong payouts: ledger per seller', 'Fake sellers: KYC before payouts', 'Refund mess: admin-led, recorded'],
+      proof: 'Payments, KYC and wallet parts come from <b>products I already shipped</b>.'
+    }
+  };
+  var bpKey = 'wallet';
+  function list(el, arr) {
+    el.innerHTML = arr.map(function (t, i) { return '<li style="--i:' + i + '">' + t + '</li>'; }).join('');
+  }
+  function renderIdea(k) {
+    var x = ideas[k]; bpKey = k;
+    $('#bpname').textContent = x.name;
+    list($('#bpmods'), x.mods);
+    list($('#bpearn'), x.earn);
+    list($('#bprisk'), x.risk);
+    $('#bpproof').innerHTML = 'Proof: ' + x.proof;
+  }
+  $$('#bppick .pick').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('#bppick .pick').forEach(function (o) { o.classList.toggle('on', o === b); });
+      renderIdea(b.dataset.k);
+    });
+  });
+  renderIdea('wallet');
+  $('#bpmail').addEventListener('click', function (e) {
+    e.preventDefault();
+    var x = ideas[bpKey];
+    var body = 'Hi Fahim,\n\nI want to build a ' + x.name.toLowerCase() + '.\n\nStarting point from your blueprint:\n- ' + x.mods.join('\n- ') + '\n\nAbout my idea:\n';
+    location.href = 'mailto:sajedulislamfahim@gmail.com?subject=' + encodeURIComponent('Project idea: ' + x.name) + '&body=' + encodeURIComponent(body);
   });
 
+  $$('.card').forEach(function (c) { c.addEventListener('click', function () { c.classList.toggle('flip'); }); });
+
+  var steps = $$('#stepper .step'), bars = $$('#stepper .bar'), panes = $$('#stage .pane');
+  var cur = 0, timer = null, touched = false, inView = false;
+  function go(i) {
+    cur = i;
+    steps.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+    panes.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+    bars.forEach(function (b, k) {
+      b.classList.remove('fill', 'full');
+      if (k < i) b.classList.add('full');
+    });
+    if (!touched && inView && bars[i]) { void bars[i].offsetWidth; bars[i].classList.add('fill'); }
+  }
+  function auto() {
+    clearInterval(timer);
+    if (touched || !inView || reduce) return;
+    go(cur);
+    timer = setInterval(function () { go((cur + 1) % steps.length); }, 5000);
+  }
+  steps.forEach(function (s, k) {
+    s.addEventListener('click', function () { touched = true; clearInterval(timer); go(k); });
+  });
+  new IntersectionObserver(function (es) { inView = es[0].isIntersecting; auto(); }, { threshold: 0.35 }).observe($('#stage'));
+
   var gateway = 'Stripe';
-  var gwtxt = $('.gwtxt');
   $$('#gateways .chip').forEach(function (c) {
     c.addEventListener('click', function () {
-      $$('#gateways .chip').forEach(function (x) { x.classList.remove('on'); });
-      c.classList.add('on');
+      $$('#gateways .chip').forEach(function (x) { x.classList.toggle('on', x === c); });
       gateway = c.dataset.g;
-      gwtxt.textContent = 'Card details go to ' + gateway + '. Never stored on our server.';
+      $('#gwtxt').textContent = 'Card goes to ' + gateway + '. Never stored on your server.';
       $('#cgw').textContent = gateway;
     });
   });
-
-  var screens = $$('#screen .scr');
-  var whys = $$('#why li');
-  var runBtn = $('#run');
+  var screens = $$('.scr'), whys = $$('#why li'), runBtn = $('#run');
   function show(i, w) {
     screens.forEach(function (x) { x.classList.toggle('on', +x.dataset.s === i); });
-    whys.forEach(function (x, k) { x.classList.toggle('on', k === w); x.classList.toggle('done', k < w); });
+    whys.forEach(function (x, k) { x.classList.toggle('on', k === w); x.classList.toggle('done', k < w || w === 4); });
   }
   async function type(el, text) {
-    el.textContent = '';
-    for (var i = 0; i < text.length; i++) { el.textContent += text[i]; await sleep(55); }
+    el.classList.add('typing'); el.textContent = '';
+    for (var i = 0; i < text.length; i++) { el.textContent += text[i]; await sleep(reduce ? 0 : 45); }
+    el.classList.remove('typing');
   }
   function reset() {
-    ['f-name', 'f-mail', 'f-amt'].forEach(function (k) { var e = $('#' + k); e.textContent = ''; e.className = 'inp'; });
+    ['#f-name', '#f-mail', '#f-amt'].forEach(function (k) { var e = $(k); e.textContent = ''; e.className = 'inp'; });
     $('#e-mail').classList.remove('show');
     $('#f-btn').classList.remove('press');
-    $('#paybtn').classList.remove('press');
+    var pay = $('#paybtn'); pay.classList.remove('press'); pay.textContent = 'Pay $250.00';
     $$('.vlist li').forEach(function (x) { x.classList.remove('ok'); });
     var k = $('#kstat'); k.textContent = 'Scanning ID…'; k.className = 'kstat';
     $('.idbox').classList.remove('ok', 'no');
   }
-
   show(0, -1);
   runBtn.addEventListener('click', async function () {
     var fail = $('#kycfail').checked;
     runBtn.disabled = true;
-    reset();
-    show(0, 0);
-    await sleep(300);
+    reset(); show(0, 0);
+    await sleep(250);
     await type($('#f-name'), 'Rahim Uddin');
     await type($('#f-mail'), 'rahim@mail');
-    $('#f-mail').classList.add('bad');
-    $('#e-mail').classList.add('show');
-    await sleep(900);
-    $('#f-mail').classList.remove('bad');
-    $('#e-mail').classList.remove('show');
+    $('#f-mail').classList.add('bad'); $('#e-mail').classList.add('show');
+    await sleep(1000);
+    $('#f-mail').classList.remove('bad'); $('#e-mail').classList.remove('show');
     await type($('#f-mail'), 'rahim@mail.com');
     await type($('#f-amt'), '$250.00');
     await sleep(300);
     $('#f-btn').classList.add('press');
-    await sleep(500);
+    await sleep(450);
 
     show(1, 0);
     var items = $$('.vlist li');
-    for (var i = 0; i < items.length; i++) { await sleep(450); items[i].classList.add('ok'); }
+    for (var i = 0; i < items.length; i++) { await sleep(420); items[i].classList.add('ok'); }
     await sleep(500);
 
     show(2, 1);
     await sleep(1800);
+    var ks = $('#kstat');
     if (fail) {
-      $('.idbox').classList.add('no');
-      var k = $('#kstat'); k.textContent = 'Verification failed'; k.className = 'kstat bad';
-      await sleep(1200);
+      $('.idbox').classList.add('no'); ks.textContent = 'Verification failed'; ks.className = 'kstat bad';
+      await sleep(1100);
       show(5, 1);
       runBtn.disabled = false;
       return;
     }
-    $('.idbox').classList.add('ok');
-    var k2 = $('#kstat'); k2.textContent = 'Identity verified'; k2.className = 'kstat ok';
-    await sleep(1100);
+    $('.idbox').classList.add('ok'); ks.textContent = 'Identity verified'; ks.className = 'kstat ok';
+    await sleep(1000);
 
     show(3, 2);
-    await sleep(1500);
-    $('#paybtn').classList.add('press');
-    $('#paybtn').textContent = 'Processing…';
     await sleep(1400);
-    $('#paybtn').textContent = 'Pay $250.00';
+    var pay = $('#paybtn'); pay.classList.add('press'); pay.textContent = 'Processing…';
+    await sleep(1300);
     $('#rid').textContent = Math.random().toString(36).slice(2, 8).toUpperCase();
     show(4, 4);
     runBtn.disabled = false;
   });
 
-  var info = [
-    '<strong>Domain.</strong> Business rules live in plain classes with no framework in them. Controllers stay thin, money logic stays testable.',
-    '<strong>Backend.</strong> Laravel is the main craft. Queues, events, form requests, policies, REST APIs. Node.js when it fits.',
-    '<strong>Payments &amp; KYC.</strong> Stripe, PayPal, Plaid, Zai, Azupay for money. iDenfy and Digital ID for identity. Tokenization, webhooks, replay protection.',
-    '<strong>Data.</strong> MySQL first, with indexes and query plans checked. MongoDB and Firebase where the shape of the data asks for it.',
-    '<strong>Ship.</strong> Git, GitHub Actions CI/CD, DNS and SSL provisioning. A deploy should be boring.'
-  ];
-  var detail = $('#detail');
-  detail.innerHTML = info[0];
-  $$('#layers .layer').forEach(function (l) {
-    l.addEventListener('click', function () {
-      $$('#layers .layer').forEach(function (x) { x.classList.remove('on'); });
-      l.classList.add('on');
-      detail.innerHTML = info[+l.dataset.i];
-    });
-  });
-})();
-
-(function () {
-  var peek = document.getElementById('peek');
-  if (!peek) return;
-  var img = peek.querySelector('img');
-  Array.prototype.forEach.call(document.querySelectorAll('.row a[data-img]'), function (a) {
-    var pre = new Image();
-    pre.src = a.dataset.img;
-    a.addEventListener('pointerenter', function () { img.src = a.dataset.img; peek.classList.add('on'); });
-    a.addEventListener('pointerleave', function () { peek.classList.remove('on'); });
-  });
-  document.addEventListener('pointermove', function (e) {
-    peek.style.setProperty('--px', Math.min(e.clientX + 24, window.innerWidth - peek.offsetWidth - 16) + 'px');
-    peek.style.setProperty('--py', (e.clientY - peek.offsetHeight / 2) + 'px');
-  });
-})();
-
-(function () {
-  var steps = Array.prototype.slice.call(document.querySelectorAll('#stepper .step'));
-  var panes = Array.prototype.slice.call(document.querySelectorAll('#stage .pane'));
-  var cur = 0, timer = null, touched = false;
-  function go(i) {
-    cur = i;
-    steps.forEach(function (s, k) { s.classList.toggle('on', k === i); });
-    panes.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+  var cases = $$('.case');
+  cases.forEach(function (c, i) { c.style.setProperty('--n', i); });
+  if (!reduce) {
+    var stackTick = false;
+    addEventListener('scroll', function () {
+      if (stackTick) return; stackTick = true;
+      requestAnimationFrame(function () {
+        stackTick = false;
+        if (innerWidth <= 860) { cases.forEach(function (c) { c.style.transform = ''; c.style.filter = ''; }); return; }
+        cases.forEach(function (c, i) {
+          var next = cases[i + 1];
+          if (!next) return;
+          var gap = next.getBoundingClientRect().top - c.getBoundingClientRect().top;
+          var h = c.offsetHeight;
+          var p = Math.min(Math.max(1 - gap / h, 0), 1);
+          c.style.transform = 'scale(' + (1 - p * 0.06) + ')';
+          c.style.filter = 'brightness(' + (1 - p * 0.25) + ')';
+        });
+      });
+    }, { passive: true });
   }
-  steps.forEach(function (s, k) {
-    s.addEventListener('click', function () { touched = true; clearInterval(timer); go(k); });
+
+  var goal = 'build a new product';
+  $$('#goal .chip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      $$('#goal .chip').forEach(function (x) { x.classList.toggle('on', x === c); });
+      goal = c.textContent;
+    });
   });
-  var stage = document.getElementById('stage');
-  new IntersectionObserver(function (es) {
-    clearInterval(timer);
-    if (es[0].isIntersecting && !touched) timer = setInterval(function () { go((cur + 1) % steps.length); }, 5000);
-  }, { threshold: 0.4 }).observe(stage);
-
-  var links = Array.prototype.slice.call(document.querySelectorAll('.nav nav a:not(.pill)'));
-  var map = {};
-  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-  var so = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (!e.isIntersecting || !map[e.target.id]) return;
-      links.forEach(function (a) { a.classList.remove('on'); });
-      map[e.target.id].classList.add('on');
-    });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) so.observe(el); });
-})();
-
-(function () {
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('#vtabs .vt'));
-  var panes = Array.prototype.slice.call(document.querySelectorAll('#vpanes .vp'));
-  tabs.forEach(function (t, k) {
-    t.addEventListener('click', function () {
-      tabs.forEach(function (x, j) { x.classList.toggle('on', j === k); });
-      panes.forEach(function (x, j) { x.classList.toggle('on', j === k); });
-    });
+  $('#brief').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('#bname').value.trim(), msg = $('#bmsg').value.trim();
+    var body = 'Hi Fahim,\n\nI want to ' + goal + '.\n' + (msg ? '\n' + msg + '\n' : '') + '\nThanks,\n' + (name || '');
+    location.href = 'mailto:sajedulislamfahim@gmail.com?subject=' + encodeURIComponent('Project: ' + goal) + '&body=' + encodeURIComponent(body);
   });
 })();
