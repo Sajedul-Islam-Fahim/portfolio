@@ -63,57 +63,85 @@
   });
 
   var gateway = 'Stripe';
+  var gwtxt = $('.gwtxt');
   $$('#gateways .chip').forEach(function (c) {
     c.addEventListener('click', function () {
       $$('#gateways .chip').forEach(function (x) { x.classList.remove('on'); });
       c.classList.add('on');
       gateway = c.dataset.g;
-      $('.gw').textContent = gateway + ' · tokenize, charge';
+      gwtxt.textContent = 'Card details go to ' + gateway + '. Never stored on our server.';
+      $('#cgw').textContent = gateway;
     });
   });
 
-  var term = $('#term');
-  var steps = $$('#steps li');
+  var screens = $$('#screen .scr');
+  var whys = $$('#why li');
   var runBtn = $('#run');
-  function log(html) { term.innerHTML += html + '\n'; term.scrollTop = term.scrollHeight; }
-  function id(n) { return Math.random().toString(36).slice(2, 2 + n); }
+  function show(i, w) {
+    screens.forEach(function (x) { x.classList.toggle('on', +x.dataset.s === i); });
+    whys.forEach(function (x, k) { x.classList.toggle('on', k === w); x.classList.toggle('done', k < w); });
+  }
+  async function type(el, text) {
+    el.textContent = '';
+    for (var i = 0; i < text.length; i++) { el.textContent += text[i]; await sleep(55); }
+  }
+  function reset() {
+    ['f-name', 'f-mail', 'f-amt'].forEach(function (k) { var e = $('#' + k); e.textContent = ''; e.className = 'inp'; });
+    $('#e-mail').classList.remove('show');
+    $('#f-btn').classList.remove('press');
+    $('#paybtn').classList.remove('press');
+    $$('.vlist li').forEach(function (x) { x.classList.remove('ok'); });
+    var k = $('#kstat'); k.textContent = 'Scanning ID…'; k.className = 'kstat';
+    $('.idbox').classList.remove('ok', 'no');
+  }
 
+  show(0, -1);
   runBtn.addEventListener('click', async function () {
-    var failKyc = $('#kycfail').checked;
+    var fail = $('#kycfail').checked;
     runBtn.disabled = true;
-    term.innerHTML = '';
-    steps.forEach(function (s) { s.className = ''; });
-    var idem = id(10);
+    reset();
+    show(0, 0);
+    await sleep(300);
+    await type($('#f-name'), 'Rahim Uddin');
+    await type($('#f-mail'), 'rahim@mail');
+    $('#f-mail').classList.add('bad');
+    $('#e-mail').classList.add('show');
+    await sleep(900);
+    $('#f-mail').classList.remove('bad');
+    $('#e-mail').classList.remove('show');
+    await type($('#f-mail'), 'rahim@mail.com');
+    await type($('#f-amt'), '$250.00');
+    await sleep(300);
+    $('#f-btn').classList.add('press');
+    await sleep(500);
 
-    async function run(i, lines, ms) {
-      steps[i].className = 'act';
-      for (var k = 0; k < lines.length; k++) { log(lines[k]); await sleep(ms); }
-    }
-    function ok(i) { steps[i].className = 'done'; }
+    show(1, 0);
+    var items = $$('.vlist li');
+    for (var i = 0; i < items.length; i++) { await sleep(450); items[i].classList.add('ok'); }
+    await sleep(500);
 
-    await run(0, ['<span class="dim">$</span> POST /api/v1/payments', '  amount=250.00 currency=USD', '  Idempotency-Key: ' + idem, '<span class="g">✓ 200 request valid</span>'], 350);
-    ok(0);
-
-    await run(1, ['<span class="dim">$</span> kyc.check(user_id=4821)', '  provider=iDenfy', '  status=' + (failKyc ? 'DENIED' : 'APPROVED')], 450);
-    if (failKyc) {
-      steps[1].className = 'fail';
-      log('<span class="r">✗ 403 KYC not approved. Charge blocked before touching ' + gateway + '.</span>');
-      log('<span class="dim">  No money moved. No ledger entry. Audit row written.</span>');
+    show(2, 1);
+    await sleep(1800);
+    if (fail) {
+      $('.idbox').classList.add('no');
+      var k = $('#kstat'); k.textContent = 'Verification failed'; k.className = 'kstat bad';
+      await sleep(1200);
+      show(5, 1);
       runBtn.disabled = false;
       return;
     }
-    log('<span class="g">✓ identity approved</span>');
-    ok(1);
+    $('.idbox').classList.add('ok');
+    var k2 = $('#kstat'); k2.textContent = 'Identity verified'; k2.className = 'kstat ok';
+    await sleep(1100);
 
-    await run(2, ['<span class="dim">$</span> ' + gateway.toLowerCase() + '.tokenize(card=****4242)', '  token=tok_' + id(12), '<span class="dim">$</span> ' + gateway.toLowerCase() + '.charge(250.00 USD)', '<span class="y">… pending</span>'], 500);
-    ok(2);
-
-    await run(3, ['<span class="dim">←</span> webhook payment.succeeded', '  signature ✓  timestamp within 5m ✓  seen-before ✗', '<span class="g">✓ event accepted</span>'], 450);
-    ok(3);
-
-    await run(4, ['<span class="dim">$</span> DB::transaction(...)', '  debit   gateway_clearing  250.00', '  credit  user_wallet       250.00', '<span class="g">✓ committed. balanced.</span>'], 400);
-    ok(4);
-    log('\n<span class="g">DONE · payment settled in 1 pass, 0 double charges.</span>');
+    show(3, 2);
+    await sleep(1500);
+    $('#paybtn').classList.add('press');
+    $('#paybtn').textContent = 'Processing…';
+    await sleep(1400);
+    $('#paybtn').textContent = 'Pay $250.00';
+    $('#rid').textContent = Math.random().toString(36).slice(2, 8).toUpperCase();
+    show(4, 4);
     runBtn.disabled = false;
   });
 
@@ -148,5 +176,47 @@
   document.addEventListener('pointermove', function (e) {
     peek.style.setProperty('--px', Math.min(e.clientX + 24, window.innerWidth - peek.offsetWidth - 16) + 'px');
     peek.style.setProperty('--py', (e.clientY - peek.offsetHeight / 2) + 'px');
+  });
+})();
+
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('#stepper .step'));
+  var panes = Array.prototype.slice.call(document.querySelectorAll('#stage .pane'));
+  var cur = 0, timer = null, touched = false;
+  function go(i) {
+    cur = i;
+    steps.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+    panes.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+  }
+  steps.forEach(function (s, k) {
+    s.addEventListener('click', function () { touched = true; clearInterval(timer); go(k); });
+  });
+  var stage = document.getElementById('stage');
+  new IntersectionObserver(function (es) {
+    clearInterval(timer);
+    if (es[0].isIntersecting && !touched) timer = setInterval(function () { go((cur + 1) % steps.length); }, 5000);
+  }, { threshold: 0.4 }).observe(stage);
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav nav a:not(.pill)'));
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var so = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting || !map[e.target.id]) return;
+      links.forEach(function (a) { a.classList.remove('on'); });
+      map[e.target.id].classList.add('on');
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) so.observe(el); });
+})();
+
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#vtabs .vt'));
+  var panes = Array.prototype.slice.call(document.querySelectorAll('#vpanes .vp'));
+  tabs.forEach(function (t, k) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.classList.toggle('on', j === k); });
+      panes.forEach(function (x, j) { x.classList.toggle('on', j === k); });
+    });
   });
 })();

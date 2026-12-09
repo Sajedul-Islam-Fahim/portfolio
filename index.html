@@ -21,8 +21,10 @@
 <header class="nav">
   <a href="#top" class="logo">SIF<span>.</span></a>
   <nav>
+    <a href="#process">Process</a>
     <a href="#flow">Flow</a>
     <a href="#ledger">Ledger</a>
+    <a href="#value">Value</a>
     <a href="#stack">Stack</a>
     <a href="#log">Log</a>
     <a href="#contact" class="pill">Contact</a>
@@ -71,39 +73,161 @@
     <span>Stripe</span><span>PayPal</span><span>Plaid</span><span>Zai</span><span>Azupay</span><span>iDenfy</span><span>Digital ID</span><span>Laravel</span><span>DDD</span><span>Clean Architecture</span></div>
   </div>
 
-  <section id="flow" class="sec">
-    <p class="eyebrow">01 / Flow</p>
-    <h2>Don't read about it.<br>Run a payment.</h2>
-    <p class="sub">Pick a gateway. Watch the request travel the way I build it.</p>
+  <section id="process" class="sec">
+    <p class="eyebrow">01 / Process</p>
+    <h2>Many hats,<br>one job: <span class="red">products that work.</span></h2>
 
-    <div class="sim">
-      <div class="sim-ctl">
-        <p class="mono small">Gateway</p>
-        <div class="chips" id="gateways">
-          <button class="chip on" data-g="Stripe">Stripe</button>
-          <button class="chip" data-g="PayPal">PayPal</button>
-          <button class="chip" data-g="Plaid">Plaid</button>
-          <button class="chip" data-g="Zai">Zai</button>
-          <button class="chip" data-g="Azupay">Azupay</button>
+    <div class="stepper" id="stepper" role="tablist">
+      <button class="step on" data-i="0" role="tab"><i>01</i>Listen</button><span class="bar"></span>
+      <button class="step" data-i="1" role="tab"><i>02</i>Think</button><span class="bar"></span>
+      <button class="step" data-i="2" role="tab"><i>03</i>Code</button><span class="bar"></span>
+      <button class="step" data-i="3" role="tab"><i>04</i>Ship</button><span class="bar"></span>
+      <button class="step" data-i="4" role="tab"><i>05</i>Measure</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="pane on" data-i="0">
+        <div class="win"><span>Fintech product · sample requests</span><b>6 new requests</b></div>
+        <div class="notes">
+          <div style="--r:-3deg"><small>CEO</small>Users drop off right after their first transfer.</div>
+          <div style="--r:2deg"><small>Compliance</small>Three regions, one codebase. Rules differ.</div>
+          <div style="--r:-1.5deg"><small>Finance</small>"Where is my money?" is 40% of support tickets.</div>
+          <div style="--r:3deg"><small>Product</small>Ship by Friday. This Friday.</div>
+          <div style="--r:-2deg"><small>Partner</small>Add our gateway. Also, can it be live Monday?</div>
+          <div style="--r:1.5deg"><small>Support</small>Refund shows twice in the wallet.</div>
         </div>
-        <label class="toggle"><input type="checkbox" id="kycfail"> <span>Make KYC fail</span></label>
-        <button class="btn primary" id="run">▶ Run payment · $250.00</button>
+        <p class="cap"><b>Listen.</b> Every request is real. Only a few move the numbers.</p>
       </div>
 
-      <ol class="steps" id="steps">
-        <li data-s="0"><b>01</b><div><h4>Validate request</h4><p>FormRequest, idempotency key</p></div><i></i></li>
-        <li data-s="1"><b>02</b><div><h4>KYC check</h4><p>iDenfy / Digital ID</p></div><i></i></li>
-        <li data-s="2"><b>03</b><div><h4>Tokenize &amp; charge</h4><p class="gw">Stripe</p></div><i></i></li>
-        <li data-s="3"><b>04</b><div><h4>Webhook verified</h4><p>Signature + replay guard</p></div><i></i></li>
-        <li data-s="4"><b>05</b><div><h4>Ledger entry</h4><p>Double-entry, in a transaction</p></div><i></i></li>
-      </ol>
+      <div class="pane" data-i="1">
+        <div class="model">
+          <div class="box"><b>Wallet</b><small>balance, owner</small></div><em>→</em>
+          <div class="box"><b>Transaction</b><small>idempotency key, state</small></div><em>→</em>
+          <div class="box hot"><b>Ledger entry</b><small>debit = credit</small></div>
+        </div>
+        <ul class="checks">
+          <li>Can it run twice safely?</li>
+          <li>Can it be reversed?</li>
+          <li>Can I audit it a year later?</li>
+        </ul>
+        <p class="cap"><b>Think.</b> Model the money first. Screens come after.</p>
+      </div>
 
-      <pre class="term" id="term" aria-live="polite"><span class="dim">$ waiting for payment…</span></pre>
+      <div class="pane" data-i="2">
+        <pre class="code"><span style="--d:0">final class SettlePayment</span>
+<span style="--d:1">{</span>
+<span style="--d:2">    public function handle(WebhookEvent $event): void</span>
+<span style="--d:3">    {</span>
+<span style="--d:4">        $this->guard->assertFresh($event);</span>
+<span style="--d:5">        DB::transaction(function () use ($event) {</span>
+<span style="--d:6">            $this->ledger->post($event->entry());</span>
+<span style="--d:7">        });</span>
+<span style="--d:8">    }</span>
+<span style="--d:9">}</span></pre>
+        <p class="cap"><b>Code.</b> Small classes. One rule each. Easy to test.</p>
+      </div>
+
+      <div class="pane" data-i="3">
+        <ul class="ship">
+          <li style="--d:0">Tests green</li>
+          <li style="--d:1">Code review approved</li>
+          <li style="--d:2">Migration reviewed</li>
+          <li style="--d:3">Staging QA passed</li>
+          <li style="--d:4">Merged to production</li>
+        </ul>
+        <p class="cap"><b>Ship.</b> CI/CD does the boring part. Deploys stay quiet.</p>
+      </div>
+
+      <div class="pane" data-i="4">
+        <div class="win"><span>Sample numbers</span><b>last 30 days</b></div>
+        <div class="bars">
+          <div style="--w:96%"><span>Payment success</span><i></i><b>96%</b></div>
+          <div style="--w:12%"><span>Webhook retries</span><i></i><b>1.2%</b></div>
+          <div style="--w:8%"><span>Support tickets: refunds</span><i></i><b>-60%</b></div>
+        </div>
+        <p class="cap"><b>Measure.</b> Ship, watch, fix. Then repeat.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="flow" class="sec">
+    <p class="eyebrow">02 / Flow</p>
+    <h2>See a payment<br>the way your customer does.</h2>
+    <p class="sub">Press play. Every step is something I build and protect.</p>
+
+    <div class="demo">
+      <div class="demo-side">
+        <div class="sim-ctl">
+          <p class="mono small">Payment gateway</p>
+          <div class="chips" id="gateways">
+            <button class="chip on" data-g="Stripe">Stripe</button>
+            <button class="chip" data-g="PayPal">PayPal</button>
+            <button class="chip" data-g="Plaid">Plaid</button>
+            <button class="chip" data-g="Zai">Zai</button>
+            <button class="chip" data-g="Azupay">Azupay</button>
+          </div>
+          <label class="toggle"><input type="checkbox" id="kycfail"> <span>Customer fails identity check</span></label>
+          <button class="btn primary" id="run">▶ Play · $250.00</button>
+        </div>
+        <ol class="why" id="why">
+          <li><b>Form checked</b><span>Bad data is stopped at the door.</span></li>
+          <li><b>Identity verified</b><span>Only approved people can pay.</span></li>
+          <li><b>Secure checkout</b><span class="gwtxt">Card details go to Stripe. Never stored on our server.</span></li>
+          <li><b>Payment confirmed</b><span>Gateway confirms. Wallet updates. Record kept.</span></li>
+        </ol>
+      </div>
+
+      <div class="device" aria-live="polite">
+        <div class="dbar"><i></i><i></i><i></i><span>pay.yourbusiness.com</span></div>
+        <div class="screen" id="screen">
+
+          <div class="scr on" data-s="0">
+            <h4>Send payment</h4>
+            <label>Full name<div class="inp" id="f-name"></div></label>
+            <label>Email<div class="inp" id="f-mail"></div><em class="err" id="e-mail">Enter a valid email</em></label>
+            <label>Amount<div class="inp" id="f-amt"></div></label>
+            <div class="fbtn" id="f-btn">Continue</div>
+          </div>
+
+          <div class="scr" data-s="1">
+            <h4>Checking your details</h4>
+            <ul class="vlist">
+              <li>Name looks valid</li>
+              <li>Email is valid</li>
+              <li>Amount within your limit</li>
+              <li>Duplicate request blocked</li>
+            </ul>
+          </div>
+
+          <div class="scr" data-s="2">
+            <h4>Verify your identity</h4>
+            <div class="idbox"><div class="idface"></div><div class="idlines"><u></u><u></u><u></u></div><i class="scanbar"></i></div>
+            <p class="kstat" id="kstat">Scanning ID…</p>
+          </div>
+
+          <div class="scr" data-s="3">
+            <h4>Checkout</h4>
+            <div class="sum"><span>Order total</span><b>$250.00</b></div>
+            <div class="sum"><span>Pay with</span><b id="cgw">Stripe</b></div>
+            <div class="sum"><span>Card</span><b>•••• 4242</b></div>
+            <div class="fbtn" id="paybtn">Pay $250.00</div>
+          </div>
+
+          <div class="scr" data-s="4">
+            <div class="done"><i>✓</i><h4>Payment received</h4><p>Receipt #<span id="rid">0000</span></p><p class="small">Wallet updated. Confirmation sent.</p></div>
+          </div>
+
+          <div class="scr" data-s="5">
+            <div class="done bad"><i>✕</i><h4>Identity not verified</h4><p>No money was charged.</p><p class="small">Attempt saved for the audit trail.</p></div>
+          </div>
+
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="ledger" class="sec">
-    <p class="eyebrow">02 / Ledger</p>
+    <p class="eyebrow">03 / Ledger</p>
     <h2>Shipped. Sold.<br>Running in production.</h2>
     <p class="sub">Full-stack products with web, admin panel and mobile apps. Sold on CodeCanyon.</p>
 
@@ -163,8 +287,19 @@
     <div class="total mono"><span>TOTAL MARKETPLACE SALES</span><b data-count="201" data-suffix="">0</b></div>
   </section>
 
+  <section id="value" class="sec">
+    <p class="eyebrow">04 / Value</p>
+    <h2>What each product<br>adds for its buyer.</h2>
+    <p class="sub">Pick a project. Then see which features repeat.</p>
+    <div class="value">
+      <div class="vtabs" id="vtabs"><button class="vt on" data-i="0">Rentify</button><button class="vt" data-i="1">MoneyMate</button><button class="vt" data-i="2">MyCoin</button><button class="vt" data-i="3">GoldInvest</button><button class="vt" data-i="4">AdRadio</button></div>
+      <div class="vpanes" id="vpanes"><div class="vp on" data-i="0"><small class="mono">Car rental &amp; booking</small><h3>Rentify</h3><p class="vwhy">Car owners and rental businesses get a ready booking and ride platform. No need to build it from scratch.</p><div class="vcols"><div><h4>What it gives</h4><ul><li>Car rental and ride booking</li><li>Android and iOS apps</li><li>Website and admin panel</li><li>Modern Next.js frontend</li></ul></div><div><h4>What I built with</h4><div class="chips"><span class="chip static">Laravel</span><span class="chip static">ReactJS</span><span class="chip static">MySQL</span></div><p class="vsold mono">69 sales · $49</p></div></div></div><div class="vp" data-i="1"><small class="mono">Company share investment</small><h3>MoneyMate</h3><p class="vwhy">Companies can raise money from investors and keep the paperwork and wallets in one place.</p><div class="vcols"><div><h4>What it gives</h4><ul><li>User, Company and Super Admin panels</li><li>Apps for users and companies</li><li>E-signature on investment terms</li><li>Multi-currency wallets</li></ul></div><div><h4>What I built with</h4><div class="chips"><span class="chip static">Laravel</span><span class="chip static">Stripe</span><span class="chip static">Plaid</span><span class="chip static">MySQL</span></div><p class="vsold mono">36 sales · $59</p></div></div></div><div class="vp" data-i="2"><small class="mono">Own-currency business</small><h3>MyCoin</h3><p class="vwhy">Anyone can launch their own money-transfer or currency business with web and mobile ready.</p><div class="vcols"><div><h4>What it gives</h4><ul><li>Send, add and request money</li><li>Real-time statements</li><li>Website and Flutter apps</li><li>Payment gateway integration</li></ul></div><div><h4>What I built with</h4><div class="chips"><span class="chip static">Laravel</span><span class="chip static">Payment gateways</span><span class="chip static">Clean Architecture</span></div><p class="vsold mono">15 sales · $49</p></div></div></div><div class="vp" data-i="3"><small class="mono">Gold buy, sell, invest</small><h3>GoldInvest</h3><p class="vwhy">Buyers can trade and save in gold online, with identity checks built in.</p><div class="vcols"><div><h4>What it gives</h4><ul><li>Real-time gold pricing</li><li>Wallets</li><li>KYC verification</li><li>Website, apps and admin panel</li></ul></div><div><h4>What I built with</h4><div class="chips"><span class="chip static">Laravel</span><span class="chip static">iDenfy KYC</span><span class="chip static">MySQL</span><span class="chip static">REST API</span><span class="chip static">DDD</span></div><p class="vsold mono">15 sales · $19</p></div></div></div><div class="vp" data-i="4"><small class="mono">Live radio streaming</small><h3>AdRadio</h3><p class="vwhy">Radio stations get a full website and apps to stream, chat with listeners and run ad programs.</p><div class="vcols"><div><h4>What it gives</h4><ul><li>Live chat with the RJ</li><li>Show schedule maker</li><li>Mini player and station gallery</li><li>Admin role management</li></ul></div><div><h4>What I built with</h4><div class="chips"><span class="chip static">Laravel</span><span class="chip static">REST API</span><span class="chip static">Flutter apps</span></div><p class="vsold mono">66 sales · $39</p></div></div></div></div>
+    </div>
+    <div class="matrix"><p class="mono small">Feature map</p><div class="fh"><span></span><b>Rentify</b><b>MoneyMate</b><b>MyCoin</b><b>GoldInvest</b><b>AdRadio</b></div><div class="fr"><span>Mobile apps</span><i class="y">✓</i><i class="y">✓</i><i class="y">✓</i><i class="y">✓</i><i class="y">✓</i></div><div class="fr"><span>Admin panel</span><i class="y">✓</i><i class="y">✓</i><i class="n">·</i><i class="y">✓</i><i class="y">✓</i></div><div class="fr"><span>Wallet</span><i class="n">·</i><i class="y">✓</i><i class="y">✓</i><i class="y">✓</i><i class="n">·</i></div><div class="fr"><span>KYC</span><i class="n">·</i><i class="n">·</i><i class="n">·</i><i class="y">✓</i><i class="n">·</i></div><div class="fr"><span>Payment gateways</span><i class="n">·</i><i class="y">✓</i><i class="y">✓</i><i class="n">·</i><i class="n">·</i></div><div class="fr"><span>Real-time</span><i class="n">·</i><i class="n">·</i><i class="y">✓</i><i class="y">✓</i><i class="y">✓</i></div></div>
+  </section>
+
   <section id="stack" class="sec">
-    <p class="eyebrow">03 / Stack</p>
+    <p class="eyebrow">05 / Stack</p>
     <h2>Tools I trust<br>with real money.</h2>
     <p class="sub">Tap a layer to see what I use there.</p>
 
@@ -179,7 +314,7 @@
   </section>
 
   <section id="log" class="sec">
-    <p class="eyebrow">04 / Log</p>
+    <p class="eyebrow">06 / Log</p>
     <h2>Commit history.</h2>
     <div class="timeline">
       <article>
@@ -206,7 +341,7 @@
   </section>
 
   <section id="contact" class="sec contact">
-    <p class="eyebrow">05 / Contact</p>
+    <p class="eyebrow">07 / Contact</p>
     <h2>Got a product<br>that handles money?</h2>
     <a class="mail" href="mailto:sajedulislamfahim@gmail.com">sajedulislamfahim@gmail.com</a>
     <div class="links">
