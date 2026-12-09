@@ -75,15 +75,15 @@
   $$('[data-count]').forEach(function (el) { cio.observe(el); });
 
   if (fine && !reduce) {
-    var cur = $('.cur'), cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
+    var cursorEl = $('.cur'), cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
     d.addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; });
     (function loop() {
       cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
-      cur.style.transform = 'translate(' + cx + 'px,' + cy + 'px)';
+      cursorEl.style.transform = 'translate(' + cx + 'px,' + cy + 'px)';
       requestAnimationFrame(loop);
     })();
     d.addEventListener('pointerover', function (e) {
-      cur.classList.toggle('big', !!e.target.closest('a,button,label,input'));
+      cursorEl.classList.toggle('big', !!e.target.closest('a,button,label,input'));
     });
     $$('.mag').forEach(function (b) {
       b.addEventListener('pointermove', function (e) {
@@ -121,15 +121,34 @@
     hud.classList.toggle('show', y > innerHeight * 0.6);
     nav.classList.toggle('hide', y > lastY && y > 300 && !nav.classList.contains('open'));
     lastY = y;
-    var mid = innerHeight * 0.45, cur = stages[0];
-    stages.forEach(function (s) { if (s.getBoundingClientRect().top < mid) cur = s; });
-    label.textContent = cur.dataset.stage;
-    var id = cur.id === 'process' ? 'think' : cur.id;
+    var mid = innerHeight * 0.45, activeStage = stages[0];
+    stages.forEach(function (s) { if (s.getBoundingClientRect().top < mid) activeStage = s; });
+    label.textContent = activeStage.dataset.stage;
+    var id = activeStage.id === 'process' ? 'think' : activeStage.id;
     links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + id); });
     ticking = false;
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
+
+
+  var EMAIL = 'sajedulislamfahim@gmail.com', PHONE = '8801521408011';
+  var sendBox = $('#send'), sendSubject = '', sendBody = '';
+  function openSend(subject, body) {
+    sendSubject = subject; sendBody = body;
+    $('#sendpreview').textContent = body;
+    $('#s-gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + EMAIL + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    $('#s-mail').href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    $('#s-wa').href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(subject + '\n\n' + body);
+    $('#s-copy').textContent = 'Copy message';
+    sendBox.showModal();
+  }
+  $('#s-copy').addEventListener('click', function () {
+    var text = sendSubject + '\n\n' + sendBody, btn = this;
+    navigator.clipboard.writeText(text).then(function () { btn.textContent = 'Copied ✓'; });
+  });
+  $('#s-close').addEventListener('click', function () { sendBox.close(); });
+  sendBox.addEventListener('click', function (e) { if (e.target === sendBox) sendBox.close(); });
 
   var ideas = {
     wallet: {
@@ -191,7 +210,7 @@
     e.preventDefault();
     var x = ideas[bpKey];
     var body = 'Hi Fahim,\n\nI want to build a ' + x.name.toLowerCase() + '.\n\nStarting point from your blueprint:\n- ' + x.mods.join('\n- ') + '\n\nAbout my idea:\n';
-    location.href = 'mailto:sajedulislamfahim@gmail.com?subject=' + encodeURIComponent('Project idea: ' + x.name) + '&body=' + encodeURIComponent(body);
+    openSend('Project idea: ' + x.name, body);
   });
 
   $$('.card').forEach(function (c) { c.addEventListener('click', function () { c.classList.toggle('flip'); }); });
@@ -324,6 +343,6 @@
     e.preventDefault();
     var name = $('#bname').value.trim(), msg = $('#bmsg').value.trim();
     var body = 'Hi Fahim,\n\nI want to ' + goal + '.\n' + (msg ? '\n' + msg + '\n' : '') + '\nThanks,\n' + (name || '');
-    location.href = 'mailto:sajedulislamfahim@gmail.com?subject=' + encodeURIComponent('Project: ' + goal) + '&body=' + encodeURIComponent(body);
+    openSend('Project: ' + goal, body);
   });
 })();

@@ -12,11 +12,11 @@
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<script>(function(){var t=localStorage.getItem('theme');if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t})()</script>
+<script>(function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.dataset.theme=t})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=4">
+<link rel="stylesheet" href="assets/css/site.css?v=5">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -366,6 +366,18 @@
   <a href="#top">Back to top ↑</a>
 </footer>
 
-<script src="assets/js/site.js?v=4"></script>
+<dialog class="send" id="send" aria-labelledby="sendtitle">
+  <div class="send-h"><h3 id="sendtitle">Send your brief</h3><button class="send-x" id="s-close" aria-label="Close">✕</button></div>
+  <p class="small">Pick how you want to reach me. Your message is ready.</p>
+  <pre id="sendpreview"></pre>
+  <div class="send-opts">
+    <a class="btn primary" id="s-gmail" target="_blank" rel="noopener">Gmail</a>
+    <a class="btn ghost" id="s-wa" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn ghost" id="s-mail">Email app</a>
+    <button class="btn ghost" id="s-copy" type="button">Copy message</button>
+  </div>
+</dialog>
+
+<script src="assets/js/site.js?v=5"></script>
 </body>
 </html>
