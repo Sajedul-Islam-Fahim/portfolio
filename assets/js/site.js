@@ -132,6 +132,9 @@
   onScroll();
 
 
+  var ba = $('#ba'), barange = $('#barange');
+  barange.addEventListener('input', function () { ba.style.setProperty('--pos', barange.value + '%'); });
+
   var EMAIL = 'sajedulislamfahim@gmail.com', PHONE = '8801521408011';
   var sendBox = $('#send'), sendSubject = '', sendBody = '';
   function openSend(subject, body) {
@@ -156,28 +159,28 @@
       mods: ['Sign-up with OTP and KYC', 'Add, send and request money', 'Multi-currency balances', 'Live statements and receipts', 'Admin: users, limits, fees', 'Payment gateway integration'],
       earn: ['Fee per transfer', 'Exchange-rate margin', 'Premium limits for power users'],
       risk: ['Double charges: one-time payment keys', 'Fraud: identity check before money moves', 'Disputes: every move in a ledger'],
-      proof: 'I built <b>MyCoin</b>, a wallet business platform sold on CodeCanyon.'
+      proof: 'I built <b>MyCoin</b>, a wallet business platform with web, admin and apps.'
     },
     invest: {
       name: 'Investment platform',
       mods: ['Investor sign-up with KYC', 'Live pricing (gold, shares)', 'Wallet with deposits and withdrawals', 'E-signed investment terms', 'Company and super-admin panels', 'Android and iOS apps'],
       earn: ['Platform fee per investment', 'Buy and sell spread', 'Company listing fee'],
       risk: ['Wrong balances: double-entry ledger', 'Compliance: KYC and audit trail', 'Price swings: quotes locked at checkout'],
-      proof: 'I built <b>MoneyMate</b> and <b>GoldInvest</b>, both sold on CodeCanyon.'
+      proof: 'I built <b>MoneyMate</b> and <b>GoldInvest</b>, plus 8+ custom builds on a QR payment platform.'
     },
     booking: {
       name: 'Booking & rental',
       mods: ['Listings with availability calendar', 'Booking with deposit payment', 'Apps for customers and owners', 'Reviews and ratings', 'Admin: listings, payouts, reports', 'Notifications by email, SMS, push'],
       earn: ['Commission per booking', 'Featured listing fee', 'Owner subscription plans'],
       risk: ['Double booking: slot locking', 'No-shows: deposits and rules', 'Payout errors: ledger per owner'],
-      proof: 'I built <b>Rentify</b>, my best seller with 69 sales.'
+      proof: 'I built <b>Rentify</b>, a car rental platform with apps for users and owners.'
     },
     stream: {
       name: 'Streaming & media',
       mods: ['Live audio or video player', 'Show schedule maker', 'Live chat with hosts', 'Mini player and gallery', 'Ad slots manager', 'Admin roles for the team'],
       earn: ['Ad slots and sponsors', 'Premium, ad-free plan', 'Paid shows or events'],
       risk: ['Traffic spikes: caching and CDN', 'Spam in chat: roles and moderation', 'Ad tracking: clean reports'],
-      proof: 'I built <b>AdRadio</b>, 66 sales on CodeCanyon.'
+      proof: 'I built <b>AdRadio</b>, a live radio platform with chat, schedules and ads.'
     },
     market: {
       name: 'Marketplace',
