@@ -212,7 +212,8 @@
   $('#bpmail').addEventListener('click', function (e) {
     e.preventDefault();
     var x = ideas[bpKey];
-    var body = 'Hi Fahim,\n\nI want to build a ' + x.name.toLowerCase() + '.\n\nStarting point from your blueprint:\n- ' + x.mods.join('\n- ') + '\n\nAbout my idea:\n';
+    var mods = $$('#bpmods li').map(function (li) { return li.textContent; });
+    var body = 'Hi Fahim,\n\nI want to build a ' + x.name.toLowerCase() + '.\n\nStarting point from your blueprint:\n- ' + mods.join('\n- ') + '\n\nAbout my idea:\n';
     openSend('Project idea: ' + x.name, body);
   });
 

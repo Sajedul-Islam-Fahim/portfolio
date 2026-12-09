@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=10">
+<link rel="stylesheet" href="assets/css/site.css?v=11">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -49,7 +49,7 @@
   <section class="hero" data-stage="00 · Hello">
     <div class="hero-l">
       <p class="chip-live"><i></i>Available for projects · <span id="clock">Dhaka</span></p>
-      <h1 class="split">Ideas in.<br><em>Revenue</em> out.</h1>
+      <h1 class="split">Ideas in.<br><em class="cycle" id="cycle">Revenue</em> out.</h1>
       <p class="lead rv">I'm <b>Sajedul Islam Fahim</b>, a full-stack engineer. For 3+ years I've turned business ideas into products that take real money: wallets, investment platforms, booking and streaming apps.</p>
       <div class="cta rv">
         <a href="#idea" class="btn primary mag">Bring me an idea <span>→</span></a>
@@ -66,7 +66,7 @@
 
     <figure class="hero-r" id="idcard">
       <div class="photo">
-        <img src="assets/img/me.jpg" alt="Portrait of Sajedul Islam Fahim" width="1086" height="1448">
+        <img src="assets/img/me.webp" alt="Portrait of Sajedul Islam Fahim" width="900" height="1200" fetchpriority="high">
         <span class="cn tl"></span><span class="cn tr"></span><span class="cn bl"></span><span class="cn br"></span>
         <i class="scan"></i>
         <div class="badge"><i class="bdot"></i><span id="idstatus">Verifying…</span></div>
@@ -100,7 +100,14 @@
 
       <div class="bp-out" id="bpout" aria-live="polite">
         <div class="bp-top"><span class="mono">blueprint</span><span class="mono" id="bpname">Digital wallet</span></div>
+        <div class="bp-add" id="bpadd"><span class="mono small">Add-ons</span>
+          <button class="chip" data-add="Android and iOS apps">+ Mobile apps</button>
+          <button class="chip" data-add="Identity check (KYC)">+ KYC</button>
+          <button class="chip" data-add="Multi-currency support">+ Multi-currency</button>
+          <button class="chip" data-add="Finance reports and exports">+ Reports</button>
+        </div>
         <div class="bp-grid">
+          <div class="bp-prev" aria-hidden="true"><div class="ph"><div class="ph-top"><b id="phname">Digital wallet</b><i></i></div><div class="ph-hero" id="phhero"></div><ul id="phrows"></ul><div class="ph-nav"><i></i><i></i><i></i><i></i></div></div></div>
           <div class="bp-col"><h4>What you launch with</h4><ul id="bpmods"></ul></div>
           <div class="bp-col"><h4>How it makes money</h4><ul id="bpearn" class="earn"></ul>
             <h4>Risks I handle for you</h4><ul id="bprisk" class="risk"></ul></div>
@@ -142,6 +149,7 @@
   </section>
 
   <section id="process" class="sec" data-stage="02 · Think">
+    <div class="pin-in">
     <div class="head">
       <p class="eye">Method</p>
       <h2 class="split">Many hats,<br>one job: <em>products that work.</em></h2>
@@ -192,6 +200,7 @@
         </div>
         <p class="cap"><b>Measure.</b> Watch what users do. Fix what costs money.</p>
       </div>
+    </div>
     </div>
   </section>
 
@@ -254,35 +263,35 @@
           <p class="pb"><b>The problem.</b> Car rental owners need online booking, apps and an admin panel. Building all three takes months.</p>
           <p class="pb"><b>What I built.</b> Car rental and ride booking with Android and iOS apps, a website, an admin panel and a Next.js frontend.</p>
           <div class="tags"><span>Laravel</span><span>ReactJS</span><span>MySQL</span><span>Flutter apps</span></div></div>
-        <div class="case-i"><img src="assets/img/projects/rentify.jpg" alt="Rentify preview" loading="lazy" width="910" height="900"></div>
+        <button class="case-i" data-gallery="rentify" data-cursor="View" aria-label="View Rentify screens"><img src="assets/img/projects/rentify.webp" alt="Rentify preview" loading="lazy" decoding="async" width="910" height="900"><span class="case-more">View screens ↗</span></button>
       </article>
       <article class="case">
         <div class="case-t"><span class="mono">02 / Media</span><h3>AdRadio</h3>
           <p class="pb"><b>The problem.</b> Radio stations want listeners on web and mobile, and a way to earn from ads.</p>
           <p class="pb"><b>What I built.</b> Live streaming site and apps with live chat with the RJ, show schedules, a mini player, gallery and admin roles.</p>
           <div class="tags"><span>Laravel</span><span>REST API</span><span>Flutter apps</span></div></div>
-        <div class="case-i"><img src="assets/img/projects/adradio.jpg" alt="AdRadio preview" loading="lazy" width="910" height="900"></div>
+        <button class="case-i" data-gallery="adradio" data-cursor="View" aria-label="View AdRadio screens"><img src="assets/img/projects/adradio.webp" alt="AdRadio preview" loading="lazy" decoding="async" width="910" height="900"><span class="case-more">View screens ↗</span></button>
       </article>
       <article class="case">
         <div class="case-t"><span class="mono">03 / Investment</span><h3>MoneyMate</h3>
           <p class="pb"><b>The problem.</b> Companies raising money juggle investors, signed terms and wallets in different places.</p>
           <p class="pb"><b>What I built.</b> User, Company and Super Admin panels, apps, e-signature on investment terms and multi-currency wallets.</p>
           <div class="tags"><span>Laravel</span><span>Stripe</span><span>Plaid</span><span>MySQL</span></div></div>
-        <div class="case-i"><img src="assets/img/projects/moneymate.jpg" alt="MoneyMate preview" loading="lazy" width="910" height="900"></div>
+        <button class="case-i" data-gallery="moneymate" data-cursor="View" aria-label="View MoneyMate screens"><img src="assets/img/projects/moneymate.webp" alt="MoneyMate preview" loading="lazy" decoding="async" width="910" height="900"><span class="case-more">View screens ↗</span></button>
       </article>
       <article class="case">
         <div class="case-t"><span class="mono">04 / Fintech</span><h3>MyCoin</h3>
           <p class="pb"><b>The problem.</b> Starting a money-transfer business means building wallets, transfers and statements from zero.</p>
           <p class="pb"><b>What I built.</b> Send, add and request money, real-time statements, website, admin panel, Flutter apps and gateway integration.</p>
           <div class="tags"><span>Laravel</span><span>Payment gateways</span><span>Clean Architecture</span></div></div>
-        <div class="case-i"><img src="assets/img/projects/mycoin.jpg" alt="MyCoin preview" loading="lazy" width="910" height="900"></div>
+        <button class="case-i" data-gallery="mycoin" data-cursor="View" aria-label="View MyCoin screens"><img src="assets/img/projects/mycoin.webp" alt="MyCoin preview" loading="lazy" decoding="async" width="910" height="900"><span class="case-more">View screens ↗</span></button>
       </article>
       <article class="case">
         <div class="case-t"><span class="mono">05 / Investment</span><h3>GoldInvest</h3>
           <p class="pb"><b>The problem.</b> People want to save in gold without a shop visit, and the business must know who they are.</p>
           <p class="pb"><b>What I built.</b> Real-time gold pricing, wallets, KYC verification, website, apps and admin panel.</p>
           <div class="tags"><span>Laravel</span><span>iDenfy KYC</span><span>DDD</span><span>REST API</span></div></div>
-        <div class="case-i"><img src="assets/img/projects/goldinvest.jpg" alt="GoldInvest preview" loading="lazy" width="910" height="900"></div>
+        <button class="case-i" data-gallery="goldinvest" data-cursor="View" aria-label="View GoldInvest screens"><img src="assets/img/projects/goldinvest.webp" alt="GoldInvest preview" loading="lazy" decoding="async" width="910" height="900"><span class="case-more">View screens ↗</span></button>
       </article>
     </div>
 
@@ -297,7 +306,7 @@
         </div>
       </div>
 
-      <figure class="ba rv" id="ba" style="--pos:50%">
+      <figure class="ba rv" id="ba" style="--pos:50%" data-cursor="Drag">
         <div class="ba-pane ba-before" aria-hidden="true">
           <div class="mx-old">
             <div class="o-top"><b>ADMIN PANEL v2</b><span>Welcome admin | Logout | Settings | Help | Reports | Logs</span></div>
@@ -415,7 +424,7 @@
     <div class="matrix rv">
       <div class="mx-h"><p class="mono small">Feature map · what repeats across products</p><p class="mono small">5 featured products</p></div>
       <div class="mx">
-        <div class="mr hd"><span></span><b>Rentify</b><b>AdRadio</b><b>MoneyMate</b><b>MyCoin</b><b>GoldInvest</b></div>
+        <div class="mr hd"><span></span><button data-case="0">Rentify ↓</button><button data-case="1">AdRadio ↓</button><button data-case="2">MoneyMate ↓</button><button data-case="3">MyCoin ↓</button><button data-case="4">GoldInvest ↓</button></div>
         <div class="mr"><span>Mobile apps</span><i class="y">✓</i><i class="y">✓</i><i class="y">✓</i><i class="y">✓</i><i class="y">✓</i></div>
         <div class="mr"><span>Admin panel</span><i class="y">✓</i><i class="y">✓</i><i class="y">✓</i><i class="y">✓</i><i class="y">✓</i></div>
         <div class="mr"><span>Wallet</span><i>·</i><i>·</i><i class="y">✓</i><i class="y">✓</i><i class="y">✓</i></div>
@@ -456,14 +465,14 @@
         <p>Three awards for dedication, performance and contribution, from junior engineer to software engineer.</p>
       </div>
       <div class="life-grid">
-        <figure class="lg lg-crest rv"><img src="assets/img/life/award-crest.jpg?v=2" alt="Best Employee Award 2026 crest with my name" loading="lazy" width="720" height="956"><figcaption>The award, 2026</figcaption></figure>
-        <figure class="lg lg-event rv"><img src="assets/img/life/award-event.jpg?v=2" alt="Me holding the Best Employee award at the ceremony" loading="lazy" width="1600" height="1200"><figcaption>Award ceremony</figcaption></figure>
-        <figure class="lg lg-stage rv"><img src="assets/img/life/award-stage.jpg?v=2" alt="Receiving the award on stage" loading="lazy" width="720" height="507"><figcaption>On stage</figcaption></figure>
-        <figure class="lg lg-work rv"><img src="assets/img/life/at-work.jpg?v=2" alt="Me at my desk with code and a dashboard on screen" loading="lazy" width="1500" height="1000"><figcaption>Where the work happens</figcaption></figure>
+        <figure data-cursor="View" class="lg lg-crest rv"><img src="assets/img/life/award-crest.webp" decoding="async" alt="Best Employee Award 2026 crest with my name" loading="lazy" width="720" height="956"><figcaption>The award, 2026</figcaption></figure>
+        <figure data-cursor="View" class="lg lg-event rv"><img src="assets/img/life/award-event.webp" decoding="async" alt="Me holding the Best Employee award at the ceremony" loading="lazy" width="1600" height="1200"><figcaption>Award ceremony</figcaption></figure>
+        <figure data-cursor="View" class="lg lg-stage rv"><img src="assets/img/life/award-stage.webp" decoding="async" alt="Receiving the award on stage" loading="lazy" width="720" height="507"><figcaption>On stage</figcaption></figure>
+        <figure data-cursor="View" class="lg lg-work rv"><img src="assets/img/life/at-work.webp" decoding="async" alt="Me at my desk with code and a dashboard on screen" loading="lazy" width="1500" height="1000"><figcaption>Where the work happens</figcaption></figure>
       </div>
       <div class="certs">
-        <figure class="cert rv"><img src="assets/img/life/cert-june.jpg?v=2" alt="Best Employee of the Month, June" loading="lazy" width="1600" height="900"><figcaption>Best Employee of the Month · June</figcaption></figure>
-        <figure class="cert rv"><img src="assets/img/life/cert-october.jpg?v=2" alt="Best Exceptional Contributor of the Month, October" loading="lazy" width="1600" height="900"><figcaption>Best Exceptional Contributor of the Month · October</figcaption></figure>
+        <figure data-cursor="View" class="cert rv"><img src="assets/img/life/cert-june.webp" decoding="async" alt="Best Employee of the Month, June" loading="lazy" width="1600" height="900"><figcaption>Best Employee of the Month · June</figcaption></figure>
+        <figure data-cursor="View" class="cert rv"><img src="assets/img/life/cert-october.webp" decoding="async" alt="Best Exceptional Contributor of the Month, October" loading="lazy" width="1600" height="900"><figcaption>Best Exceptional Contributor of the Month · October</figcaption></figure>
       </div>
     </div>
   </section>
@@ -518,6 +527,14 @@
   </div>
 </dialog>
 
-<script src="assets/js/site.js?v=10"></script>
+<dialog class="lb" id="lb" aria-label="Image viewer">
+  <button class="lb-x" id="lbx" aria-label="Close">✕</button>
+  <button class="lb-nav prev" id="lbprev" aria-label="Previous">←</button>
+  <figure><img id="lbimg" alt=""><figcaption><span id="lbcap"></span><b id="lbcount"></b></figcaption></figure>
+  <button class="lb-nav next" id="lbnext" aria-label="Next">→</button>
+</dialog>
+
+<script src="assets/js/site.js?v=11"></script>
+<script src="assets/js/fx.js?v=11"></script>
 </body>
 </html>
