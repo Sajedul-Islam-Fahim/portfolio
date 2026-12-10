@@ -62,7 +62,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=12">
+<link rel="stylesheet" href="assets/css/site.css?v=27">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -111,14 +111,16 @@
     <figure class="hero-r" id="idcard">
       <div class="photo">
         <img src="assets/img/me.webp" alt="Portrait of Sajedul Islam Fahim" width="900" height="1200" fetchpriority="high">
-        <span class="cn tl"></span><span class="cn tr"></span><span class="cn bl"></span><span class="cn br"></span>
-        <i class="scan"></i>
-        <div class="badge"><i class="bdot"></i><span id="idstatus">Verifying…</span></div>
+        <svg class="fv" viewBox="0 0 900 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g class="fv-b"><path class="c1" d="M70 168V108H130"/><path class="c2" d="M830 168V108H770"/><path class="c3" d="M70 1032V1092H130"/><path class="c4" d="M830 1032V1092H770"/></g>
+          <g class="fv-m" id="fvmesh"></g>
+        </svg>
+        <i class="fvscan"></i>
+        <button class="badge" type="button" id="badge" aria-label="Re-run verification"><i class="bdot"></i><span id="idstatus" aria-live="polite">Scanning image…</span></button>
       </div>
       <div class="float f1">Laravel</div>
       <div class="float f2">KYC · iDenfy</div>
       <div class="float f3">Stripe · Plaid · PayPal</div>
-      <figcaption><span>Full-stack engineer</span><span>Dhaka, BD · UTC+6</span></figcaption>
     </figure>
   </section>
 
@@ -191,6 +193,10 @@
         <span class="bk"><span class="bad">Quick fix: buy a bigger server.</span><span><b>My fix:</b> measure the slow queries, add indexes, load related data in one go, paginate.</span><span class="win">Result: stays fast as data grows, same server.</span></span></button>
     </div>
   </section>
+
+  <div class="ticker t2" aria-hidden="true">
+    <div><span>Idea</span><span>Blueprint</span><span>Design</span><span>Build</span><span>Test</span><span>Launch</span><span>Grow</span><span>Support</span><span>Idea</span><span>Blueprint</span><span>Design</span><span>Build</span><span>Test</span><span>Launch</span><span>Grow</span><span>Support</span></div>
+  </div>
 
   <section id="process" class="sec" data-stage="02 · Think">
     <div class="pin-in">
@@ -578,7 +584,7 @@
   <button class="lb-nav next" id="lbnext" aria-label="Next">→</button>
 </dialog>
 
-<script src="assets/js/site.js?v=11"></script>
+<script src="assets/js/site.js?v=14"></script>
 <script src="assets/js/fx.js?v=11"></script>
 </body>
 </html>

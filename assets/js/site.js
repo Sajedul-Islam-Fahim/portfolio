@@ -95,9 +95,58 @@
   }
 
   var card = $('#idcard');
-  function verify() { card.classList.add('ok'); $('#idstatus').textContent = 'Verified · match 99.8%'; }
-  card.addEventListener('pointerenter', verify);
-  setTimeout(verify, reduce ? 0 : 2600);
+  var fvP = [457,312,518,315,568,328,616,352,645,390,631,460,637,493,639,536,638,576,637,616,634,658,625,702,611,736,595,759,573,780,552,795,530,808,503,816,467,819,430,818,399,810,371,799,346,785,316,764,293,740,273,706,259,661,254,618,253,577,252,537,256,494,265,459,253,388,289,351,341,326,395,314,458,376,509,378,552,387,592,403,617,428,285,427,315,402,359,385,405,377,294,479,313,462,342,453,379,456,420,461,499,464,539,459,573,457,599,466,614,481,335,514,352,504,379,502,411,518,383,522,356,523,503,518,533,502,560,504,576,514,557,522,530,522,461,504,462,521,463,537,465,553,466,570,467,591,467,608,415,625,510,624,403,608,520,607,408,597,517,597,393,692,410,679,446,664,467,668,487,664,520,679,534,692,519,704,487,716,467,717,446,716,412,704,325,602,592,600,365,580,553,579,350,623,571,621,309,642,605,640,279,565,627,563,281,600,626,599], fvE = [0,1,0,35,0,36,0,37,0,44,1,2,1,37,2,3,2,37,2,38,3,4,3,38,3,39,4,5,4,39,4,40,5,6,5,40,5,53,5,54,6,7,6,54,6,64,7,8,7,64,7,101,8,9,8,101,8,103,9,10,9,99,9,103,10,11,10,99,11,12,11,86,11,99,12,13,12,86,13,14,13,86,13,87,14,15,14,87,15,16,15,87,15,88,16,17,16,88,17,18,17,88,18,19,18,88,18,89,18,90,19,20,19,90,20,21,20,90,20,91,21,22,21,91,22,23,22,80,22,91,23,24,23,80,24,25,24,80,24,98,25,26,25,98,26,27,26,98,27,28,27,98,27,102,28,29,28,100,28,102,29,30,29,45,29,55,29,100,30,31,30,45,31,32,31,41,31,45,31,46,32,33,32,41,32,42,33,34,33,42,33,43,34,35,34,43,35,43,35,44,36,37,36,44,36,49,36,50,37,38,37,50,37,51,38,39,38,51,38,52,39,40,39,52,40,52,40,53,41,42,41,46,42,43,42,46,42,47,43,44,43,47,43,48,44,48,44,49,45,46,45,55,46,47,46,55,46,56,47,48,47,56,48,49,48,56,48,57,49,50,49,57,49,58,49,67,50,51,50,61,50,62,50,67,51,52,51,62,51,63,52,53,52,63,53,54,53,63,53,64,54,64,55,56,55,60,55,92,55,94,55,100,56,57,56,60,57,58,57,59,57,60,58,59,58,67,58,68,58,69,58,70,58,78,59,60,59,78,59,94,60,94,61,62,61,66,61,67,61,68,61,69,61,70,61,79,62,63,62,65,62,66,63,64,63,65,64,65,64,95,64,101,65,66,65,95,66,79,66,95,67,68,68,69,69,70,70,71,70,78,70,79,71,72,71,78,71,79,72,73,72,78,72,79,73,74,73,75,73,78,73,79,73,82,73,83,73,84,74,76,74,78,74,81,74,82,74,96,75,77,75,79,75,84,75,85,75,97,76,78,76,94,76,96,77,79,77,95,77,97,78,94,79,95,80,81,80,91,80,96,80,98,81,82,81,91,81,96,82,83,82,90,82,91,83,84,83,88,83,89,83,90,84,85,84,88,85,86,85,87,85,88,85,97,86,87,86,97,86,99,87,88,88,89,89,90,90,91,92,94,92,96,92,98,92,100,92,102,93,95,93,97,93,99,93,101,93,103,94,96,95,97,95,101,96,98,97,99,98,102,99,103,100,102,101,103];
+  (function () {
+    var g = $('#fvmesh'), st = $('#idstatus'), img = $('.photo img'), T = [], running = false, NS = 'http://www.w3.org/2000/svg';
+    var frag = document.createDocumentFragment(), n, el;
+    for (n = 0; n < fvE.length; n += 2) {
+      el = document.createElementNS(NS, 'line');
+      el.setAttribute('x1', fvP[fvE[n] * 2]); el.setAttribute('y1', fvP[fvE[n] * 2 + 1]);
+      el.setAttribute('x2', fvP[fvE[n + 1] * 2]); el.setAttribute('y2', fvP[fvE[n + 1] * 2 + 1]);
+      el.setAttribute('pathLength', 1); el.style.setProperty('--i', n / 2); frag.appendChild(el);
+    }
+    for (n = 0; n < fvP.length; n += 2) {
+      el = document.createElementNS(NS, 'circle');
+      el.setAttribute('cx', fvP[n]); el.setAttribute('cy', fvP[n + 1]); el.setAttribute('r', 3);
+      el.style.setProperty('--i', n / 2); frag.appendChild(el);
+    }
+    g.appendChild(frag);
+    var FINAL = 'Verified · 99.8%';
+    function at(ms, fn) { T.push(setTimeout(fn, ms)); }
+    function finish() { card.classList.add('ok', 'fv-done'); st.textContent = FINAL; running = false; }
+    function run() {
+      if (running) return; running = true;
+      T.forEach(clearTimeout); T = [];
+      card.classList.remove('ok', 'fv-scan', 'fv-lock', 'fv-mesh', 'fv-done');
+      void card.offsetWidth;
+      if (reduce) { finish(); return; }
+      st.textContent = 'Scanning image…'; card.classList.add('fv-scan');
+      at(1300, function () { card.classList.add('fv-lock'); st.textContent = 'Face detected'; });
+      at(1700, function () { card.classList.add('fv-mesh'); st.textContent = 'Mapping landmarks…'; });
+      at(2900, function () {
+        card.classList.add('ok');
+        var t0 = performance.now();
+        (function tick(now) {
+          var k = Math.min((now - t0) / 900, 1), v = 99.8 * (1 - Math.pow(1 - k, 3));
+          st.textContent = 'Verified · ' + v.toFixed(1) + '%';
+          if (k < 1) requestAnimationFrame(tick);
+        })(t0);
+      });
+      at(3900, function () { st.textContent = FINAL; });
+      at(4400, function () { card.classList.add('fv-done'); running = false; });
+      at(12400, function loop() { if (d.hidden) { T.push(setTimeout(loop, 1000)); return; } run(); });
+    }
+    function start() {
+      if (reduce || !('IntersectionObserver' in window)) { run(); return; }
+      var io = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { io.disconnect(); run(); }
+      }, { threshold: 0.4 });
+      io.observe(card);
+    }
+    var ready = img && img.decode ? Promise.race([img.decode(), new Promise(function (r) { setTimeout(r, 3000); })]) : Promise.resolve();
+    ready.then(start, function () { finish(); });
+    $('#badge').addEventListener('click', run);
+  })();
   if (fine && !reduce) {
     d.addEventListener('pointermove', function (e) {
       if (scrollY > innerHeight) return;
