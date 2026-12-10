@@ -73,7 +73,6 @@
     onScroll(function () {
       var y = scrollY;
       if (y > innerHeight * 1.2) return;
-      heroImg.style.translate = '0 ' + y * 0.08 + 'px';
       floats.forEach(function (f, i) { f.style.translate = '0 ' + -y * (0.12 + i * 0.07) + 'px'; });
     });
   }
