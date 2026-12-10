@@ -37,7 +37,7 @@
             w.appendChild(s); frag.appendChild(w);
           });
           n.parentNode.replaceChild(frag, n);
-        } else if (n.nodeType === 1 && n.tagName !== 'BR') {
+        } else if (n.nodeType === 1 && n.tagName !== 'BR' && !n.classList.contains('vh')) {
           walk(n);
         }
       });
