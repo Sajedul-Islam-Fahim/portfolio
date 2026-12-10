@@ -38,8 +38,20 @@
     var words = ['Revenue', 'Wallets', 'Apps', 'Platforms'], wi = 0, heroSeen = true;
     var glyphs = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
     whenSeen($('.hero'), function (v) { heroSeen = v; }, 0.2);
+    var probe = cycleEl.cloneNode(false);
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;width:auto;transform:none';
+    cycleEl.parentNode.appendChild(probe);
+    var widthOf = function (w) { probe.textContent = w; return probe.getBoundingClientRect().width; };
+    var fitWidth = function () { cycleEl.style.width = widthOf(cycleEl.dataset.word || words[wi]) + 'px'; };
+    cycleEl.classList.add('cycle-in');
+    cycleEl.dataset.word = words[wi];
+    fitWidth();
+    addEventListener('resize', fitWidth);
+    if (d.fonts) d.fonts.ready.then(fitWidth);
     var scramble = function (to) {
-      var len = Math.max(cycleEl.textContent.length, to.length), frame = 0, total = 16;
+      var len = to.length, frame = 0, total = 16;
+      cycleEl.dataset.word = to;
+      cycleEl.style.width = widthOf(to) + 'px';
       (function step() {
         var out = '';
         for (var i = 0; i < len; i++) {
