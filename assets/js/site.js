@@ -266,7 +266,13 @@
     openSend('Project idea: ' + x.name, body);
   });
 
-  $$('.card').forEach(function (c) { c.addEventListener('click', function () { c.classList.toggle('flip'); }); c.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') c.classList.remove('flip'); }); });
+  $$('.card-wrap').forEach(function (w) {
+    var c = w.querySelector('.card'), ptr = 'mouse';
+    w.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') c.classList.add('flip'); });
+    w.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') c.classList.remove('flip'); });
+    w.addEventListener('pointerdown', function (e) { ptr = e.pointerType; });
+    c.addEventListener('click', function () { if (ptr !== 'mouse') c.classList.toggle('flip'); });
+  });
 
   var steps = $$('#stepper .step'), bars = $$('#stepper .bar'), panes = $$('#stage .pane');
   var cur = 0, timer = null, touched = false, inView = false;
