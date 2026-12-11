@@ -666,15 +666,22 @@ h1,h2,.case h3,.more-head h3,.life-head h3,.split{font-family:var(--head)}
 .wl-sum b{color:var(--ok);font-weight:600}
 .wl.s4 .wl-sum{opacity:1}
 
-.wl-steps{list-style:none;margin:0;padding:0;display:grid;gap:.1rem;align-content:start}
-.wl-steps li{position:relative;padding:.32rem 0 .32rem 1rem;color:var(--mut);transition:color .4s}
-.wl-steps li::before,.wl-steps li::after{content:'';position:absolute;left:0;top:.45rem;bottom:.45rem;width:2px;border-radius:2px;background:var(--line)}
+.wl-steps{list-style:none;margin:0;padding:0;display:grid;align-content:start}
+.wl-steps li{position:relative;display:flex;align-items:flex-start;gap:.8rem;padding-bottom:.7rem;color:var(--mut);transition:color .4s}
+.wl-steps li:last-child{padding-bottom:0}
+.wl-steps li::before,.wl-steps li::after{content:'';position:absolute;left:calc(1rem - 1px);top:2.15rem;bottom:.05rem;width:2px;border-radius:2px;background:var(--line)}
 .wl-steps li::after{background:var(--red);transform:scaleY(0);transform-origin:top}
-.wl-steps li.on{color:var(--tx)}
+.wl-steps li:last-child::before,.wl-steps li:last-child::after{display:none}
 .wl-steps li.on::after{transform:scaleY(1);transition:transform var(--dur,1.8s) linear}
 .wl-steps li.past::after{transform:scaleY(1)}
-.wl-steps b{display:block;font-size:.84rem;font-weight:600}
-.wl-steps span{display:block;font-size:.76rem;line-height:1.35}
+.wl-si{flex:none;width:2rem;height:2rem;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--mut);transition:background .4s,border-color .4s,color .4s}
+.wl-si svg{width:1rem;height:1rem}
+.wl-steps li.on .wl-si{background:var(--red);border-color:var(--red);color:#fff}
+.wl-steps li.past .wl-si{background:color-mix(in srgb,var(--red) 12%,var(--card));border-color:transparent;color:var(--red)}
+.wl-steps li.on,.wl-steps li.past b{color:var(--tx)}
+.wl-sx{min-width:0;padding-top:.05rem}
+.wl-sx b{display:block;font-size:.84rem;font-weight:600;line-height:1.3}
+.wl-sx span{display:block;font-size:.76rem;line-height:1.35;margin-top:.1rem}
 
 @media(max-width:640px){
   .wl{gap:1rem}
