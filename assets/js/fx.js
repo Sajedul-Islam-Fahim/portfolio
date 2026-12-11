@@ -100,44 +100,6 @@
     })(lastT);
   });
 
-  var heroes = {
-    'Digital wallet': '<small>Balance</small><b>$2,480.00</b><span>+ $250 today</span>',
-    'Investment platform': '<small>Gold 24K</small><b>$76.20/g</b><span>▲ 1.4% today</span>',
-    'Booking & rental': '<small>Next booking</small><b>Toyota Prius</b><span>3 days · paid</span>',
-    'Streaming & media': '<small>Live now</small><b>Morning Show</b><span>● 1.2k listening</span>',
-    'Marketplace': '<small>Orders today</small><b>128</b><span>$9,340 sales</span>'
-  };
-  var addons = [];
-  function syncBlueprint() {
-    var ul = $('#bpmods');
-    if (!ul) return;
-    $$('li.addon', ul).forEach(function (li) { li.remove(); });
-    addons.forEach(function (t, k) {
-      var li = d.createElement('li'); li.className = 'addon'; li.textContent = t;
-      li.style.setProperty('--i', ul.children.length);
-      ul.appendChild(li);
-    });
-    var name = $('#bpname').textContent;
-    $('#phname').textContent = name;
-    $('#phhero').innerHTML = heroes[name] || '';
-    var rows = $$('li', ul).map(function (li) { return li.textContent; });
-    $('#phrows').innerHTML = rows.slice(0, 7).map(function (t, i) {
-      return '<li style="--i:' + i + '"><i></i><span>' + t + '</span></li>';
-    }).join('');
-    var ph = $('.ph');
-    ph.classList.remove('build'); void ph.offsetWidth; ph.classList.add('build');
-  }
-  $$('#bppick .pick').forEach(function (b) { b.addEventListener('click', function () { setTimeout(syncBlueprint, 0); }); });
-  $$('#bpadd .chip').forEach(function (c) {
-    c.addEventListener('click', function () {
-      var t = c.dataset.add, i = addons.indexOf(t);
-      if (i < 0) addons.push(t); else addons.splice(i, 1);
-      c.classList.toggle('on', i < 0);
-      syncBlueprint();
-    });
-  });
-  syncBlueprint();
-
   var proc = $('#process'), steps = $$('#stepper .step'), bars = $$('#stepper .bar u');
   if (proc && steps.length) {
     var internal = false, curStep = -1, armed = false;
