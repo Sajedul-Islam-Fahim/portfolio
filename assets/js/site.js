@@ -266,7 +266,7 @@
     openSend('Project idea: ' + x.name, body);
   });
 
-  $$('.card').forEach(function (c) { c.addEventListener('click', function () { c.classList.toggle('flip'); }); });
+  $$('.card').forEach(function (c) { c.addEventListener('click', function () { c.classList.toggle('flip'); }); c.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') c.classList.remove('flip'); }); });
 
   var steps = $$('#stepper .step'), bars = $$('#stepper .bar'), panes = $$('#stage .pane');
   var cur = 0, timer = null, touched = false, inView = false;
