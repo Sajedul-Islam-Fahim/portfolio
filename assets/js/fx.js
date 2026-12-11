@@ -77,8 +77,10 @@
     });
   }
 
-  var tk = $('.ticker div');
-  if (tk && !reduce) {
+  if (!reduce) $$('.ticker').forEach(function (box, idx) {
+    var tk = box.querySelector('div');
+    if (!tk) return;
+    var rev = idx % 2 ? -1 : 1;
     tk.style.animation = 'none';
     var tX = 0, vel = 0, dir = 1, lastS = scrollY, lastT = performance.now(), half = 0;
     var measure = function () { half = tk.scrollWidth / 2; };
@@ -90,13 +92,13 @@
     }, { passive: true });
     (function loop(t) {
       var dt = Math.min((t - lastT) / 16.7, 3); lastT = t;
-      tX -= (0.7 + vel) * dir * dt;
+      tX -= (0.7 + vel) * dir * rev * dt;
       vel *= 0.9;
       if (half) { if (tX <= -half) tX += half; if (tX > 0) tX -= half; }
       tk.style.transform = 'translate3d(' + tX + 'px,0,0)';
       requestAnimationFrame(loop);
     })(lastT);
-  }
+  });
 
   var heroes = {
     'Digital wallet': '<small>Balance</small><b>$2,480.00</b><span>+ $250 today</span>',
