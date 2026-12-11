@@ -170,16 +170,16 @@ h2{font-size:clamp(2rem,4.6vw,3.8rem);line-height:.98;letter-spacing:-.045em;fon
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;perspective:1400px}
 @media(max-width:940px){.cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.cards{grid-template-columns:1fr}}
-.card{position:relative;min-height:17rem;display:block;padding:0;transform-style:preserve-3d;transition:transform .8s var(--ease),opacity .9s var(--ease)}
+.card{position:relative;min-height:12.5rem;display:block;padding:0;transform-style:preserve-3d;transition:transform .8s var(--ease),opacity .9s var(--ease)}
 .card.rv.in{transform:none}
 .card.flip,.card.rv.in.flip{transform:rotateY(180deg)}
-.card .fr,.card .bk{position:absolute;inset:0;padding:1.6rem;border-radius:var(--r);border:1px solid var(--line);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+.card .fr,.card .bk{position:absolute;inset:0;padding:1.3rem 1.4rem;border-radius:var(--r);border:1px solid var(--line);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
 .card .fr{background:var(--card);transition:border-color .3s}
 .card:hover .fr{border-color:var(--red)}
 .card .fr small{font-family:var(--mono);color:var(--red);font-size:0.845rem}
 .card .fr strong{font-size:1.35rem;line-height:1.2;letter-spacing:-.02em;font-weight:600;margin-top:.8rem}
 .card .hint{margin-top:auto;font-size:.8rem;color:var(--mut)}
-.card .bk{transform:rotateY(180deg);background:var(--tx);color:var(--inv);gap:.8rem;font-size:.92rem;justify-content:center}
+.card .bk{transform:rotateY(180deg);background:var(--card);color:var(--tx);border-color:var(--red);gap:.6rem;font-size:.92rem;justify-content:center}
 .card .bad{text-decoration:line-through;opacity:.55}
 .card .win{color:var(--red);font-weight:600}
 
