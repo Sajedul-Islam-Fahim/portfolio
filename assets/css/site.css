@@ -117,7 +117,7 @@ h1 em{letter-spacing:-.02em}
 .ticker span{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:500;letter-spacing:-.02em;padding:0 1.6rem;display:flex;align-items:center;gap:3.2rem;white-space:nowrap}
 .ticker span::after{content:'✦';color:var(--red);font-size:.7em}
 .ticker:hover div{animation-play-state:paused}
-.ticker.t2{transform:rotate(1.6deg)}
+.ticker.t2{transform:rotate(1.6deg);margin-bottom:4rem}
 .ticker.t2 div{animation-direction:reverse;animation-duration:46s}
 @keyframes mq{to{transform:translateX(-50%)}}
 
