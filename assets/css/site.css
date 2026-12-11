@@ -1,4 +1,4 @@
-:root{--red:#ff3b2f;--red2:#c4140c;--ok:#22c55e;--sans:'Space Grotesk',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'Space Grotesk',system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--r:18px}
+:root{--red:#ff3b2f;--red2:#c4140c;--ok:#22c55e;--sans:'Inter',system-ui,sans-serif;--head:'Space Grotesk',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'Inter',system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--r:18px}
 [data-theme=dark]{--bg:#0b0809;--bg2:#120e0f;--card:#171213;--line:rgba(255,255,255,.09);--tx:#f4efee;--mut:#9c9091;--inv:#0b0809;--paper:#f4ecec;--ink:#1a0f10;color-scheme:dark}
 [data-theme=light]{--bg:#f6f2ed;--bg2:#efe9e2;--card:#fffdfa;--line:rgba(20,10,10,.1);--tx:#151011;--mut:#6d6264;--inv:#f6f2ed;--red:#e3241a;--paper:#fffdfa;--ink:#151011;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -622,3 +622,6 @@ button.case-i{display:block;padding:0;position:relative;cursor:pointer;width:100
   .lg-crest{aspect-ratio:3/4}
 }
 @media(max-width:860px){.case-i img{aspect-ratio:4/3;object-fit:cover;object-position:top}}
+
+/* titles keep Space Grotesk; everything else uses Inter */
+h1,h2,.case h3,.more-head h3,.life-head h3,.split{font-family:var(--head)}
