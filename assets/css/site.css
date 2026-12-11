@@ -625,3 +625,5 @@ button.case-i{display:block;padding:0;position:relative;cursor:pointer;width:100
 
 /* titles keep Space Grotesk; everything else uses Inter */
 h1,h2,.case h3,.more-head h3,.life-head h3,.split{font-family:var(--head)}
+
+.head-cta{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
