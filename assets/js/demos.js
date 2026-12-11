@@ -57,13 +57,18 @@
     if (i === 2) tween(bals[0], +bals[0].dataset.from, +bals[0].dataset.to, 1400);
     if (i === 3) tween(bals[1], +bals[1].dataset.from, +bals[1].dataset.to, 1100);
   }
-  function cycle() {
+  function enter() {
+    wl.classList.remove('enter');
+    void wl.offsetWidth;
+    wl.classList.add('enter');
+  }
+  function cycle(first) {
     reset();
     wl.classList.remove('out');
-    var t = 400;
+    var t = first ? 1100 : 400;
     STEPS.forEach(function (s, i) { at(t, function () { go(i); }); t += s.ms; });
     at(t, function () { wl.classList.add('out'); });
-    at(t + 600, cycle);
+    at(t + 600, function () { cycle(false); });
   }
   function finalState() {
     wl.classList.add('s1', 's2', 's3', 's4');
@@ -74,7 +79,7 @@
   function update() {
     if (reduce) return;
     var should = visible && active && !d.hidden;
-    if (should && !running) { running = true; cycle(); }
+    if (should && !running) { running = true; enter(); cycle(true); }
     else if (!should && running) { running = false; stop(); }
   }
 

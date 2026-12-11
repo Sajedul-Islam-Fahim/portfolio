@@ -612,6 +612,10 @@ h1,h2,.case h3,.more-head h3,.life-head h3,.split{font-family:var(--head)}
 .wl{height:100%;display:flex;flex-direction:column;gap:1.3rem;transition:opacity .5s var(--ease)}
 .wl.out{opacity:0}
 .wl.rs *,.wl.rs *::after{transition:none!important}
+.wl.enter [data-e]{animation:wlin .7s var(--ease) both;animation-delay:calc(var(--e)*65ms)}
+.dm-soon:not([hidden]){animation:wlin .6s var(--ease) both}
+@keyframes wlin{from{opacity:0;transform:translateY(14px) scale(.985)}}
+@media(prefers-reduced-motion:reduce){.wl.enter [data-e],.dm-soon:not([hidden]){animation:none}}
 .wl-k{display:block;font-size:.7rem;color:var(--mut);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.2rem}
 .wl-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .wl-top b{display:block;font-size:1.05rem;font-weight:600;letter-spacing:-.01em}

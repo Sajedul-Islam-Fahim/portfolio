@@ -62,7 +62,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=51">
+<link rel="stylesheet" href="assets/css/site.css?v=52">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -151,27 +151,27 @@
         <div class="dm" id="dm-wallet" role="img" aria-label="Animated demo: Amina sends $250 to Rafi. The request gets one key so a retry cannot charge twice, identity and limits are checked, the ledger records both sides plus a $1.25 fee, and both balances update.">
           <div class="wl" aria-hidden="true">
             <div class="wl-top">
-              <div><small class="wl-k">Digital wallet</small><b>Send money</b></div>
-              <span class="wl-st"><i></i><span id="wl-st">Ready</span></span>
+              <div data-e style="--e:0"><small class="wl-k">Digital wallet</small><b>Send money</b></div>
+              <span class="wl-st" data-e style="--e:1"><i></i><span id="wl-st">Ready</span></span>
             </div>
             <div class="wl-main">
-              <div class="wl-acc wl-from">
+              <div class="wl-acc wl-from" data-e style="--e:2">
                 <span class="wl-av">AK</span>
                 <div><small>Amina &middot; sender</small><b class="wl-bal" data-from="2480" data-to="2230">$2,480.00</b><span class="wl-d neg">&minus; $250.00</span></div>
               </div>
-              <div class="wl-track">
+              <div class="wl-track" data-e style="--e:3">
                 <span class="wl-key">key &middot; tx_8F2A</span>
                 <span class="wl-line"><span></span></span>
                 <span class="wl-run"><span class="wl-chip">$250.00</span></span>
                 <span class="wl-checks"><span>KYC &check;</span><span>Limit &check;</span></span>
               </div>
-              <div class="wl-acc wl-to">
+              <div class="wl-acc wl-to" data-e style="--e:4">
                 <span class="wl-av">RH</span>
                 <div><small>Rafi &middot; receiver</small><b class="wl-bal" data-from="310" data-to="558.75">$310.00</b><span class="wl-d pos">+ $248.75</span></div>
               </div>
             </div>
             <div class="wl-bot">
-              <div class="wl-led">
+              <div class="wl-led" data-e style="--e:5">
                 <small class="wl-k">Ledger</small>
                 <span class="wl-empty">Waiting for checks&hellip;</span>
                 <div class="wl-row"><span>Amina</span><span class="t">debit</span><b class="neg">&minus;250.00</b></div>
@@ -180,10 +180,10 @@
                 <div class="wl-sum"><span>Balanced</span><b>0.00 &check;</b></div>
               </div>
               <ol class="wl-steps">
-                <li><span class="wl-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 14.5C18.8137 14.5 21.5 11.8137 21.5 8.5C21.5 5.18629 18.8137 2.5 15.5 2.5C12.1863 2.5 9.5 5.18629 9.5 8.5C9.5 9.38041 9.68962 10.2165 10.0303 10.9697L2.5 18.5V21.5H5.5V19.5H7.5V17.5H9.5L13.0303 13.9697C13.7835 14.3104 14.6196 14.5 15.5 14.5Z"/><path d="M17.5 6.5L16.5 7.5"/></svg></span><span class="wl-sx"><b>Request</b><span>One key. A retry can&rsquo;t charge twice.</span></span></li>
-                <li><span class="wl-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.7088 3.49534C16.8165 2.55382 14.5009 2 12 2C9.4991 2 7.1835 2.55382 5.29116 3.49534C4.36318 3.95706 3.89919 4.18792 3.4496 4.91378C3 5.63965 3 6.34248 3 7.74814V11.2371C3 16.9205 7.54236 20.0804 10.173 21.4338C10.9067 21.8113 11.2735 22 12 22C12.7265 22 13.0933 21.8113 13.8269 21.4338C16.4576 20.0804 21 16.9205 21 11.2371L21 7.74814C21 6.34249 21 5.63966 20.5504 4.91378C20.1008 4.18791 19.6368 3.95706 18.7088 3.49534Z"/><path d="M8.5 14.4984C8.5 12.5654 10.067 10.9984 12 10.9984C13.933 10.9984 15.5 12.5654 15.5 14.4984M14 9C14 10.1046 13.1046 11 12 11C10.8954 11 10 10.1046 10 9C10 7.89543 10.8954 7 12 7C13.1046 7 14 7.89543 14 9Z"/></svg></span><span class="wl-sx"><b>Checks</b><span>Identity and limits pass first.</span></span></li>
-                <li><span class="wl-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.99978 3.5H6.60021C4.43183 3.5 3.34764 3.5 2.67399 4.17362C2.00034 4.84724 2.00029 5.93144 2.00021 8.09982L2 13.3998C1.99992 15.5684 1.99987 16.6526 2.67353 17.3263C3.34719 18 4.43146 18 6.6 18H8.95042C10.4329 18 11.7092 19.0464 11.9999 20.5V5.5C11.0556 4.24097 9.99989 3.5 7.99978 3.5Z"/><path d="M16.0001 3.5H17.3997C19.5681 3.5 20.6523 3.5 21.3259 4.17362C21.9996 4.84724 21.9996 5.93144 21.9997 8.09982L21.9999 13.3998C22 15.5684 22 16.6526 21.3264 17.3263C20.6527 18 19.5684 18 17.3999 18H15.0495C13.567 18 12.2907 19.0464 12 20.5V5.5C12.9443 4.24097 14 3.5 16.0001 3.5Z"/></svg></span><span class="wl-sx"><b>Ledger</b><span>Both sides written together.</span></span></li>
-                <li><span class="wl-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z"/><path d="M8 12.5L10.5 15L16 9"/></svg></span><span class="wl-sx"><b>Settled</b><span>Balances update live. Fee earned.</span></span></li>
+                <li data-e style="--e:6"><span class="wl-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 14.5C18.8137 14.5 21.5 11.8137 21.5 8.5C21.5 5.18629 18.8137 2.5 15.5 2.5C12.1863 2.5 9.5 5.18629 9.5 8.5C9.5 9.38041 9.68962 10.2165 10.0303 10.9697L2.5 18.5V21.5H5.5V19.5H7.5V17.5H9.5L13.0303 13.9697C13.7835 14.3104 14.6196 14.5 15.5 14.5Z"/><path d="M17.5 6.5L16.5 7.5"/></svg></span><span class="wl-sx"><b>Request</b><span>One key. A retry can&rsquo;t charge twice.</span></span></li>
+                <li data-e style="--e:7"><span class="wl-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.7088 3.49534C16.8165 2.55382 14.5009 2 12 2C9.4991 2 7.1835 2.55382 5.29116 3.49534C4.36318 3.95706 3.89919 4.18792 3.4496 4.91378C3 5.63965 3 6.34248 3 7.74814V11.2371C3 16.9205 7.54236 20.0804 10.173 21.4338C10.9067 21.8113 11.2735 22 12 22C12.7265 22 13.0933 21.8113 13.8269 21.4338C16.4576 20.0804 21 16.9205 21 11.2371L21 7.74814C21 6.34249 21 5.63966 20.5504 4.91378C20.1008 4.18791 19.6368 3.95706 18.7088 3.49534Z"/><path d="M8.5 14.4984C8.5 12.5654 10.067 10.9984 12 10.9984C13.933 10.9984 15.5 12.5654 15.5 14.4984M14 9C14 10.1046 13.1046 11 12 11C10.8954 11 10 10.1046 10 9C10 7.89543 10.8954 7 12 7C13.1046 7 14 7.89543 14 9Z"/></svg></span><span class="wl-sx"><b>Checks</b><span>Identity and limits pass first.</span></span></li>
+                <li data-e style="--e:8"><span class="wl-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.99978 3.5H6.60021C4.43183 3.5 3.34764 3.5 2.67399 4.17362C2.00034 4.84724 2.00029 5.93144 2.00021 8.09982L2 13.3998C1.99992 15.5684 1.99987 16.6526 2.67353 17.3263C3.34719 18 4.43146 18 6.6 18H8.95042C10.4329 18 11.7092 19.0464 11.9999 20.5V5.5C11.0556 4.24097 9.99989 3.5 7.99978 3.5Z"/><path d="M16.0001 3.5H17.3997C19.5681 3.5 20.6523 3.5 21.3259 4.17362C21.9996 4.84724 21.9996 5.93144 21.9997 8.09982L21.9999 13.3998C22 15.5684 22 16.6526 21.3264 17.3263C20.6527 18 19.5684 18 17.3999 18H15.0495C13.567 18 12.2907 19.0464 12 20.5V5.5C12.9443 4.24097 14 3.5 16.0001 3.5Z"/></svg></span><span class="wl-sx"><b>Ledger</b><span>Both sides written together.</span></span></li>
+                <li data-e style="--e:9"><span class="wl-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z"/><path d="M8 12.5L10.5 15L16 9"/></svg></span><span class="wl-sx"><b>Settled</b><span>Balances update live. Fee earned.</span></span></li>
               </ol>
             </div>
           </div>
@@ -607,6 +607,6 @@
 
 <script src="assets/js/site.js?v=19"></script>
 <script src="assets/js/fx.js?v=13"></script>
-<script src="assets/js/demos.js?v=1"></script>
+<script src="assets/js/demos.js?v=2"></script>
 </body>
 </html>
