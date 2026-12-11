@@ -123,9 +123,9 @@ h1 em{letter-spacing:-.02em}
 
 .sec{max-width:1240px;margin:0 auto;padding:clamp(4rem,8vw,7rem) clamp(1.2rem,4vw,3rem)}
 .head{margin-bottom:3rem}
-.eye{display:inline-block;justify-self:start;width:fit-content;font-family:var(--mono);font-size:.78rem;font-weight:700;color:#fff;background:var(--red);text-transform:uppercase;letter-spacing:.16em;padding:.5rem 1rem;margin-bottom:1.4rem;border-radius:99px}
+.eye{display:inline-block;justify-self:start;width:fit-content;font-family:var(--mono);font-size:.78rem;font-weight:700;color:#fff;background:var(--red);text-transform:uppercase;letter-spacing:.16em;padding:.5rem 1rem;margin-bottom:.7rem;border-radius:99px}
 h2{font-size:clamp(2rem,4.6vw,3.8rem);line-height:.98;letter-spacing:-.045em;font-weight:600;max-width:16ch}
-.sub{color:var(--mut);margin-top:1.2rem;font-size:1.05rem;max-width:38rem}
+.sub{color:var(--mut);margin-top:.9rem;font-size:1.05rem;max-width:38rem}
 
 .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .24em 0;margin:0 -.08em -.24em 0}
 .split .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease);transition-delay:calc(var(--i)*45ms)}
