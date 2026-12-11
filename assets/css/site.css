@@ -138,8 +138,8 @@ h2{font-size:clamp(2rem,4.6vw,3.8rem);line-height:.98;letter-spacing:-.045em;fon
 .bp-pick{display:flex;flex-direction:column;gap:.6rem}
 .pick{padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:16px;background:var(--card);transition:.3s var(--ease);position:relative;overflow:hidden}
 .pick b{display:block;font-weight:600}.pick small{color:var(--mut);font-size:.82rem}
-.pick:hover{border-color:var(--tx)}
-.pick.on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.pick:hover{border-color:var(--red)}
+.pick.on{border-color:var(--red)}
 .pick{display:flex;align-items:center;gap:.75rem;padding:1rem;text-align:left;width:100%}
 .pk-ic{flex:none;width:2.3rem;height:2.3rem;padding:.55rem;border-radius:12px;background:color-mix(in srgb,var(--red) 10%,transparent);color:var(--red);transition:.3s var(--ease)}
 .pick.on .pk-ic{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
