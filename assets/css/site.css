@@ -635,3 +635,4 @@ h1,h2,.case h3,.more-head h3,.life-head h3,.split{font-family:var(--head)}
 .head-cta{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
 /* blueprint panel matches the height of the 5 cards on the left (content to be reworked) */
 @media(min-width:901px){.bp-out{contain:size;height:100%;min-height:0;overflow:hidden}}
+#think h2{max-width:none}
